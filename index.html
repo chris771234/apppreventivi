@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ClimaPro">
+    <title>ClimaPreventivo Pro — Clima & Idraulica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        .tab-btn.active { background-color: #0891b2; color: #ffffff; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header & Navigazione -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 text-left">
+                <div class="w-9 h-9 rounded-xl bg-cyan-500 text-slate-950 font-black flex items-center justify-center">CP</div>
+                <div>
+                    <div class="font-bold leading-tight">ClimaPreventivo Pro</div>
+                    <div class="text-[11px] text-slate-400">Climatizzazione & Idraulica</div>
+                </div>
+            </button>
+            <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+                <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Home</button>
+                <button type="button" data-tab="calc" onclick="switchTab('calc')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Calcolo</button>
+                <button type="button" data-tab="quote" onclick="switchTab('quote')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Preventivo <span id="quoteBadgeCount" class="ml-1 bg-cyan-500 text-slate-950 px-1.5 rounded-full">0</span></button>
+                <button type="button" data-tab="catalog" onclick="switchTab('catalog')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Listino</button>
+                <button type="button" data-tab="plan" onclick="switchTab('plan')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Pianta</button>
+                <button type="button" data-tab="tools" onclick="switchTab('tools')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Attrezzatura <span id="toolsBadge" class="ml-1 text-cyan-300">0/0</span></button>
+                <button type="button" data-tab="archive" onclick="switchTab('archive')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Storico</button>
+                <button type="button" data-tab="report" onclick="switchTab('report')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Rapporto</button>
+                <button type="button" data-tab="agenda" onclick="switchTab('agenda')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Agenda <span id="agendaBadge" class="ml-1 bg-amber-400 text-slate-950 px-1.5 rounded-full">0</span></button>
+                <button type="button" data-tab="hydro" onclick="switchTab('hydro')" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Idraulica</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+        <!-- HOME -->
+        <section id="sectionHome" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900">Benvenuto in ClimaPreventivo Pro</h1>
+                    <p class="text-sm text-slate-600 mt-1">Seleziona una sezione per iniziare. Tutti i dati vengono salvati in locale sul dispositivo.</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Stampa / PDF</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button type="button" onclick="switchTab('calc')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">1. Calcolo Impianto</div>
+                    <p class="text-sm text-slate-500 mt-1">BTU/h, kW, stanze e distinta materiali collegata al listino.</p>
+                </button>
+                <button type="button" onclick="switchTab('quote')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">2. Preventivo Modificabile</div>
+                    <p class="text-sm text-slate-500 mt-1">Tipo intervento, dettagli manutenzione, sconti, IVA e stampa.</p>
+                </button>
+                <button type="button" onclick="switchTab('catalog')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">3. Listino Prezzi</div>
+                    <p class="text-sm text-slate-500 mt-1">Prezzi al metro/pezzo e schede tecniche personalizzabili.</p>
+                </button>
+                <button type="button" onclick="switchTab('plan')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">4. Pianta / Schema</div>
+                    <p class="text-sm text-slate-500 mt-1">Disegna la planimetria con simboli clima e idraulica.</p>
+                </button>
+                <button type="button" onclick="switchTab('tools')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">5. Attrezzatura</div>
+                    <p class="text-sm text-slate-500 mt-1">Checklist furgone con stato di carico e stampa.</p>
+                </button>
+                <button type="button" onclick="switchTab('archive')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">6. Storico Preventivi</div>
+                    <p class="text-sm text-slate-500 mt-1">Traccia preventivi accettati, in attesa o rifiutati.</p>
+                </button>
+                <button type="button" onclick="switchTab('report')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">7. Rapporto Intervento</div>
+                    <p class="text-sm text-slate-500 mt-1">Lavori svolti, ricambi sostituiti e ore di manodopera.</p>
+                </button>
+                <button type="button" onclick="switchTab('agenda')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">8. Agenda Giorno</div>
+                    <p class="text-sm text-slate-500 mt-1">Appuntamenti giornalieri con stato completato.</p>
+                </button>
+                <button type="button" onclick="switchTab('hydro')" class="bg-white p-5 rounded-2xl border border-slate-200 text-left hover:border-cyan-500 transition shadow-sm">
+                    <div class="font-bold text-lg text-slate-900">9. Idraulica</div>
+                    <p class="text-sm text-slate-500 mt-1">Calcolo rapido punti acqua, scarichi, collettori e valvole.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- 1. CALCOLO IMPIANTO -->
+        <section id="sectionCalc" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-lg font-bold">Ambienti da Climatizzare</h2>
+                                <span id="roomCountBadge" class="text-xs font-semibold text-cyan-700 bg-cyan-50 px-2.5 py-0.5 rounded-full">1 ambiente</span>
+                            </div>
+                            <button type="button" onclick="addRoom()" class="bg-cyan-600 hover:bg-cyan-700 text-white px-3.5 py-2 rounded-xl text-sm font-semibold">+ Aggiungi stanza</button>
+                        </div>
+                        <div id="roomsContainer" class="space-y-3"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700">Parametri di Posa</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tipologia Impianto</label>
+                                <select id="systemType" onchange="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm">
+                                    <option value="auto">Automatico</option>
+                                    <option value="mono">Mono-split</option>
+                                    <option value="dual">Dual-split</option>
+                                    <option value="trial">Trial-split</option>
+                                    <option value="quadri">Quadri-split</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Modalità Posa</label>
+                                <select id="installMode" onchange="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm">
+                                    <option value="ex_novo">Ex novo</option>
+                                    <option value="sostituzione">Sostituzione su predisposizione</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Supporto Unità Esterna</label>
+                                <select id="bracketType" onchange="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm">
+                                    <option value="muro">Staffe a muro</option>
+                                    <option value="terra">Base a terra</option>
+                                    <option value="nessuno">Nessuno</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Canalina PVC (mt)</label>
+                                <input type="number" id="trunkingMeters" min="0" step="0.5" value="4" oninput="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Scarico Condensa (mt)</label>
+                                <input type="number" id="drainMeters" min="0" step="0.5" value="5" oninput="calculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm space-y-3">
+                        <div class="text-xs uppercase tracking-wider text-cyan-400 font-bold">Riepilogo Termico</div>
+                        <div class="flex justify-between text-sm"><span>Potenza totale</span><strong id="totalBtu">0 BTU/h</strong></div>
+                        <div class="flex justify-between text-sm"><span>Equivalente kW</span><strong id="totalKw">0.0 kW</strong></div>
+                        <div class="flex justify-between text-sm"><span>Configurazione</span><strong id="systemLabel">-</strong></div>
+                        <div class="flex justify-between text-sm"><span>Stima materiali</span><strong id="bomEstimatedTotal">€ 0,00</strong></div>
+                        <button type="button" onclick="importBomToQuote()" class="w-full mt-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm">Importa nel Preventivo</button>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3">Distinta Materiali</h3>
+                        <div id="bomContainer" class="space-y-2 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PREVENTIVO -->
+        <section id="sectionQuote" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Preventivo Modificabile</h2>
+                        <p class="text-xs text-slate-500">Personalizza dati, intervento, voci e stampa o salva in storico.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <button type="button" onclick="archiveCurrentQuote()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Archivia in Storico</button>
+                        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">Stampa / PDF</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Azienda / Installatore</label>
+                        <input id="companyName" type="text" value="Clima & Idraulica Rossi" oninput="autoSaveDraft()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Cliente</label>
+                        <input id="clientName" type="text" placeholder="Nome e cognome" oninput="autoSaveDraft()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo di Intervento</label>
+                        <select id="interventionType" onchange="toggleMaintenanceBox(); autoSaveDraft();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            <option value="Nuova Installazione">Nuova Installazione</option>
+                            <option value="Manutenzione">Manutenzione</option>
+                            <option value="Riparazione">Riparazione</option>
+                            <option value="Impianto Idraulico">Impianto Idraulico</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="maintenanceBox" class="hidden bg-cyan-50 border border-cyan-200 rounded-xl p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-cyan-900">Cosa comprende la manutenzione</label>
+                        <button type="button" onclick="fillDefaultMaintenance()" class="no-print text-xs font-semibold text-cyan-700 underline">Inserisci elenco standard</button>
+                    </div>
+                    <textarea id="maintenanceScope" rows="3" oninput="autoSaveDraft()" placeholder="Es. Pulizia filtri, sanificazione batterie, controllo pressioni gas, verifica scarico condensa..." class="w-full rounded-xl border border-cyan-200 bg-white px-3 py-2 text-sm"></textarea>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800">Dettaglio Voci</h3>
+                        <div class="flex gap-2 no-print">
+                            <button type="button" onclick="openCatalogPickerModal()" class="text-xs font-semibold bg-slate-900 text-white px-3 py-1.5 rounded-lg">+ Dal Listino</button>
+                            <button type="button" onclick="addQuoteItem()" class="text-xs font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200 px-3 py-1.5 rounded-lg">+ Voce Manuale</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs uppercase">
+                                    <th class="py-2.5 px-3">Descrizione</th>
+                                    <th class="py-2.5 px-2 w-20 text-right">Q.tà</th>
+                                    <th class="py-2.5 px-2 w-20 text-center">Unità</th>
+                                    <th class="py-2.5 px-2 w-28 text-right">Prezzo</th>
+                                    <th class="py-2.5 px-2 w-20 text-right">Sconto %</th>
+                                    <th class="py-2.5 px-2 w-20 text-center">IVA %</th>
+                                    <th class="py-2.5 px-3 w-28 text-right">Totale</th>
+                                    <th class="py-2.5 px-2 w-12 no-print"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="quoteItemsBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Note aggiuntive</label>
+                        <textarea id="quoteNotes" rows="4" oninput="autoSaveDraft()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="Condizioni di pagamento, validità preventivo, tempi di consegna..."></textarea>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                        <div class="flex justify-between"><span>Imponibile lordo</span><strong id="quoteGross">€ 0,00</strong></div>
+                        <div class="flex justify-between text-emerald-700"><span>Sconti</span><strong id="quoteDiscount">- € 0,00</strong></div>
+                        <div class="flex justify-between"><span>Imponibile netto</span><strong id="quoteNet">€ 0,00</strong></div>
+                        <div id="vatBreakdownContainer" class="text-xs text-slate-600 border-t border-slate-200 pt-2 space-y-1"></div>
+                        <div class="flex justify-between text-base font-bold text-slate-900 border-t border-slate-300 pt-2"><span>Totale IVA incl.</span><span id="quoteTotal">€ 0,00</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LISTINO PREZZI -->
+        <section id="sectionCatalog" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-xl font-bold">Listino Prezzi & Schede Tecniche</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <input id="catalogSearch" type="text" oninput="renderCatalog()" placeholder="Cerca prodotto..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm">
+                        <select id="catalogCategoryFilter" onchange="renderCatalog()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm">
+                            <option value="all">Tutte le categorie</option>
+                            <option value="tubazioni">Tubazioni</option>
+                            <option value="elettrico">Elettrico</option>
+                            <option value="clima">Climatizzazione</option>
+                            <option value="idraulica">Idraulica</option>
+                        </select>
+                    </div>
+                </div>
+                <form onsubmit="saveCatalogItem(event)" class="grid grid-cols-1 md:grid-cols-6 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <input type="hidden" id="catalogEditId">
+                    <input id="catalogName" required placeholder="Nome articolo" class="md:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <select id="catalogCategory" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                        <option value="tubazioni">Tubazioni</option>
+                        <option value="elettrico">Elettrico</option>
+                        <option value="clima">Climatizzazione</option>
+                        <option value="idraulica">Idraulica</option>
+                    </select>
+                    <select id="catalogUnit" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                        <option value="mt">al metro (mt)</option>
+                        <option value="pz">a pezzo (pz)</option>
+                        <option value="corpo">a corpo</option>
+                    </select>
+                    <input id="catalogPrice" type="number" step="0.01" min="0" required placeholder="Prezzo €" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <button type="submit" class="bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl font-semibold text-sm px-4 py-2">Salva</button>
+                    <input id="catalogTechSpec" placeholder="Scheda tecnica / specifiche" class="md:col-span-4 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <input id="catalogDocUrl" placeholder="Link PDF o immagine scheda (opz.)" class="md:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                </form>
+                <div id="catalogList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- 4. PIANTA / SCHEMA -->
+        <section id="sectionPlan" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-xl font-bold">Pianta / Schema Impianto</h2>
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <button type="button" onclick="setPlanTool('line')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold">Muro</button>
+                        <button type="button" onclick="setPlanTool('free')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold">Mano libera</button>
+                        <button type="button" onclick="setPlanTool('rect')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold">Stanza</button>
+                        <button type="button" onclick="setPlanTool('eraser')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold">Gomma</button>
+                        <button type="button" onclick="addPlanSymbol('UI')" class="px-2.5 py-1.5 rounded-lg bg-cyan-600 text-white text-xs font-bold">+ UI</button>
+                        <button type="button" onclick="addPlanSymbol('UE')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">+ UE</button>
+                        <button type="button" onclick="addPlanSymbol('AC')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">+ AC</button>
+                        <button type="button" onclick="addPlanSymbol('AF')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">+ AF</button>
+                        <button type="button" onclick="clearPlan()" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold">Pulisci</button>
+                        <button type="button" onclick="downloadPlanPng()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Scarica PNG</button>
+                    </div>
+                </div>
+                <canvas id="planCanvas" width="960" height="480" class="w-full border border-slate-300 rounded-xl bg-white touch-none"></canvas>
+            </div>
+        </section>
+
+        <!-- 5. ATTREZZATURA -->
+        <section id="sectionTools" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-bold">Checklist Attrezzatura Furgone</h2>
+                    <button type="button" onclick="resetToolsChecks()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-semibold">Deseleziona tutto</button>
+                </div>
+                <form onsubmit="addTool(event)" class="flex flex-wrap gap-2">
+                    <input id="newToolName" required placeholder="Nuovo attrezzo..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <input id="newToolCat" placeholder="Categoria (es. Clima, Idraulica)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <button type="submit" class="bg-cyan-600 text-white px-4 py-2 rounded-xl text-sm font-semibold">Aggiungi</button>
+                </form>
+                <div id="toolsList" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+            </div>
+        </section>
+
+        <!-- 6. STORICO PREVENTIVI -->
+        <section id="sectionArchive" class="tab-content hidden space-y-4">
+            <div class="grid grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">Accettati</div><div id="statAccepted" class="text-xl font-bold text-emerald-600">€ 0,00</div></div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">In attesa</div><div id="statPending" class="text-xl font-bold text-amber-600">€ 0,00</div></div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">Rifiutati</div><div id="statRejected" class="text-xl font-bold text-red-600">€ 0,00</div></div>
+            </div>
+            <div id="archiveList" class="space-y-3"></div>
+        </section>
+
+        <!-- 7. RAPPORTO INTERVENTO -->
+        <section id="sectionReport" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xl font-bold">Rapporto Intervento</h2>
+                <form onsubmit="saveReport(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input id="repClient" required placeholder="Cliente / Indirizzo" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <input id="repDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <select id="repType" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        <option>Riparazione</option>
+                        <option>Manutenzione</option>
+                        <option>Nuova Installazione</option>
+                        <option>Idraulica</option>
+                    </select>
+                    <textarea id="repDesc" rows="3" placeholder="Descrizione lavori eseguiti..." class="md:col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+                    <input id="repParts" placeholder="Pezzi sostituiti / materiali" class="md:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <div class="flex gap-2">
+                        <input id="repHours" type="number" step="0.5" value="1" placeholder="Ore" class="w-24 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        <input id="repRate" type="number" step="1" value="45" placeholder="€/h" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <button type="submit" class="md:col-span-3 bg-slate-900 text-white py-2.5 rounded-xl text-sm font-semibold">Salva Rapporto</button>
+                </form>
+                <div id="reportsList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- 8. AGENDA GIORNO -->
+        <section id="sectionAgenda" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-bold">Agenda Giorno</h2>
+                    <div class="flex items-center gap-2">
+                        <input id="agendaDateFilter" type="date" onchange="renderAgenda()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm">
+                        <button type="button" onclick="showAllAgenda()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-semibold">Mostra tutti</button>
+                    </div>
+                </div>
+                <form onsubmit="addAppointment(event)" class="grid grid-cols-1 md:grid-cols-5 gap-2">
+                    <input id="appDate" type="date" required class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <input id="appTime" type="time" required class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <input id="appClient" required placeholder="Cliente / Indirizzo" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <input id="appNote" placeholder="Note / Tipo intervento" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <button type="submit" class="bg-cyan-600 text-white rounded-xl text-sm font-semibold px-4 py-2">+ Aggiungi</button>
+                </form>
+                <div id="agendaList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- 9. IDRAULICA -->
+        <section id="sectionHydro" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xl font-bold">Calcolo Rapido Impianto Idraulico</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div><label class="text-xs font-semibold">Punti Acqua Fredda</label><input id="hydroAf" type="number" value="4" oninput="calcHydro()" class="w-full mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"></div>
+                    <div><label class="text-xs font-semibold">Punti Acqua Calda</label><input id="hydroAc" type="number" value="3" oninput="calcHydro()" class="w-full mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"></div>
+                    <div><label class="text-xs font-semibold">Metri Multistrato</label><input id="hydroPipe" type="number" value="25" oninput="calcHydro()" class="w-full mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"></div>
+                    <div><label class="text-xs font-semibold">Collettori / Valvole</label><input id="hydroValves" type="number" value="2" oninput="calcHydro()" class="w-full mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"></div>
+                </div>
+                <div class="flex items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div id="hydroSummary" class="text-sm font-semibold text-slate-700"></div>
+                    <button type="button" onclick="importHydroToQuote()" class="bg-cyan-600 text-white px-4 py-2 rounded-xl text-sm font-semibold">Importa nel Preventivo</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modale Selezione Listino -->
+    <div id="catalogPickerModal" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg">Seleziona dal Listino</h3>
+                <button type="button" onclick="closeCatalogPickerModal()" class="text-slate-500 font-bold">X</button>
+            </div>
+            <div id="catalogPickerList" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'climapro_draft_v1';
+        const CATALOG_KEY = 'climapro_catalog_v1';
+        const TOOLS_KEY = 'climapro_tools_v1';
+        const ARCHIVE_KEY = 'climapro_archive_v1';
+        const REPORTS_KEY = 'climapro_reports_v1';
+        const AGENDA_KEY = 'climapro_agenda_v1';
+
+        const DEFAULT_CATALOG = [
+            { id: 'c1', name: 'Tubo rame coibentato 1/4" - 3/8"', category: 'tubazioni', unit: 'mt', price: 12.5, techSpec: 'Spessore 0.8mm, guaina anticondensa', docUrl: '' },
+            { id: 'c2', name: 'Cavo elettrico FG16OR16 5x1.5', category: 'elettrico', unit: 'mt', price: 3.8, techSpec: 'Posabile in canalina o interrato', docUrl: '' },
+            { id: 'c3', name: 'Interruttore magnetotermico 16A curva C', category: 'elettrico', unit: 'pz', price: 24.0, techSpec: '1 modulo DIN, 4.5kA', docUrl: '' },
+            { id: 'c4', name: 'Tubo multistrato 16x2', category: 'idraulica', unit: 'mt', price: 2.9, techSpec: 'PN10, max 95°C', docUrl: '' },
+            { id: 'c5', name: 'Collettore sanitario 4 vie con valvole', category: 'idraulica', unit: 'pz', price: 68.0, techSpec: 'Ottone CW617N', docUrl: '' }
+        ];
+
+        const DEFAULT_TOOLS = [
+            { id: 't1', name: 'Pompa del vuoto doppio stadio', cat: 'Clima', checked: false },
+            { id: 't2', name: 'Gruppo manometrico digitale', cat: 'Clima', checked: false },
+            { id: 't3', name: 'Cartellatrice orbitale', cat: 'Clima', checked: false },
+            { id: 't4', name: 'Pinza pressatrice multistrato', cat: 'Idraulica', checked: false }
+        ];
+
+        let rooms = [{ name: 'Soggiorno', area: 25, sun: 'normale' }];
+        let quoteItems = [];
+        let catalog = [];
+        let tools = [];
+        let archiveList = [];
+        let reportsList = [];
+        let agendaList = [];
+        let showAllAgendaFlag = false;
+
+        // Canvas pianta
+        let planTool = 'line';
+        let drawing = false;
+        let startPt = { x: 0, y: 0 };
+        let planSymbols = [];
+        let planCtx = null;
+
+        function formatEuro(v) {
+            return (Number(v) || 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+        }
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('section' + tab.charAt(0).toUpperCase() + tab.slice(1));
+            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+            if (tab === 'plan') drawPlanGrid();
+        }
+
+        function loadAll() {
+            try { catalog = JSON.parse(localStorage.getItem(CATALOG_KEY)) || [...DEFAULT_CATALOG]; } catch { catalog = [...DEFAULT_CATALOG]; }
+            try { tools = JSON.parse(localStorage.getItem(TOOLS_KEY)) || [...DEFAULT_TOOLS]; } catch { tools = [...DEFAULT_TOOLS]; }
+            try { archiveList = JSON.parse(localStorage.getItem(ARCHIVE_KEY)) || []; } catch { archiveList = []; }
+            try { reportsList = JSON.parse(localStorage.getItem(REPORTS_KEY)) || []; } catch { reportsList = []; }
+            try { agendaList = JSON.parse(localStorage.getItem(AGENDA_KEY)) || []; } catch { agendaList = []; }
+            try {
+                const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                if (d) {
+                    rooms = d.rooms || rooms;
+                    quoteItems = d.quoteItems || [];
+                    if (d.companyName) document.getElementById('companyName').value = d.companyName;
+                    if (d.clientName) document.getElementById('clientName').value = d.clientName;
+                    if (d.interventionType) document.getElementById('interventionType').value = d.interventionType;
+                    if (d.maintenanceScope) document.getElementById('maintenanceScope').value = d.maintenanceScope;
+                    if (d.quoteNotes) document.getElementById('quoteNotes').value = d.quoteNotes;
+                }
+            } catch {}
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('agendaDateFilter').value = today;
+            document.getElementById('appDate').value = today;
+            document.getElementById('repDate').value = today;
+        }
+
+        function autoSaveDraft() {
+            const payload = {
+                rooms,
+                quoteItems,
+                companyName: document.getElementById('companyName').value,
+                clientName: document.getElementById('clientName').value,
+                interventionType: document.getElementById('interventionType').value,
+                maintenanceScope: document.getElementById('maintenanceScope').value,
+                quoteNotes: document.getElementById('quoteNotes').value
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        }
+
+        function toggleMaintenanceBox() {
+            const isMaint = document.getElementById('interventionType').value === 'Manutenzione';
+            document.getElementById('maintenanceBox').classList.toggle('hidden', !isMaint);
+        }
+        function fillDefaultMaintenance() {
+            document.getElementById('maintenanceScope').value = '• Pulizia e lavaggio filtri aria\n• Sanificazione batterie interne\n• Controllo pressioni gas refrigerante e tenuta\n• Verifica scarico condensa e assorbimenti';
+            autoSaveDraft();
+        }
+
+        function addRoom() { rooms.push({ name: 'Stanza ' + (rooms.length + 1), area: 18, sun: 'normale' }); renderRooms(); calculateAll(); autoSaveDraft(); }
+        function removeRoom(i) { if (rooms.length > 1) { rooms.splice(i, 1); renderRooms(); calculateAll(); autoSaveDraft(); } }
+        function renderRooms() {
+            document.getElementById('roomCountBadge').textContent = rooms.length + (rooms.length === 1 ? ' ambiente' : ' ambienti');
+            document.getElementById('roomsContainer').innerHTML = rooms.map((r, i) => `
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <input value="${escapeHtml(r.name)}" oninput="rooms[${i}].name=this.value;autoSaveDraft()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm">
+                    <input type="number" value="${r.area}" oninput="rooms[${i}].area=parseFloat(this.value)||0;calculateAll();autoSaveDraft()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm">
+                    <select onchange="rooms[${i}].sun=this.value;calculateAll();autoSaveDraft()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm">
+                        <option value="ombra" ${r.sun==='ombra'?'selected':''}>Ombra</option>
+                        <option value="normale" ${r.sun==='normale'?'selected':''}>Normale</option>
+                        <option value="sole" ${r.sun==='sole'?'selected':''}>Sole diretto</option>
+                    </select>
+                    <button type="button" onclick="removeRoom(${i})" class="text-red-600 text-xs font-semibold">Rimuovi</button>
+                </div>
+            `).join('');
+        }
+
+        function findCatalogPrice(cat, fallback) {
+            const found = catalog.find(c => c.category === cat);
+            return found ? found.price : fallback;
+        }
+
+        function calculateAll() {
+            let totalBtu = 0;
+            rooms.forEach(r => {
+                const mult = r.sun === 'sole' ? 420 : (r.sun === 'ombra' ? 310 : 360);
+                totalBtu += (r.area || 0) * mult;
+            });
+            const kw = totalBtu / 3412;
+            document.getElementById('totalBtu').textContent = Math.round(totalBtu).toLocaleString('it-IT') + ' BTU/h';
+            document.getElementById('totalKw').textContent = kw.toFixed(1) + ' kW';
+            const mode = document.getElementById('systemType').value;
+            const labels = { auto: rooms.length > 1 ? 'Multi-split (' + rooms.length + ')' : 'Mono-split', mono: 'Mono-split', dual: 'Dual-split', trial: 'Trial-split', quadri: 'Quadri-split' };
+            document.getElementById('systemLabel').textContent = labels[mode] || mode;
+
+            const trunk = parseFloat(document.getElementById('trunkingMeters').value) || 0;
+            const drain = parseFloat(document.getElementById('drainMeters').value) || 0;
+            const pipeMt = rooms.length * 5;
+            const cableMt = rooms.length * 6;
+
+            const bom = [
+                { desc: 'Tubazione rame coibentata', qty: pipeMt, unit: 'mt', price: findCatalogPrice('tubazioni', 12.5) },
+                { desc: 'Cavo elettrico FG16', qty: cableMt, unit: 'mt', price: findCatalogPrice('elettrico', 3.8) },
+                { desc: 'Canalina PVC', qty: trunk, unit: 'mt', price: 6.0 },
+                { desc: 'Scarico condensa', qty: drain, unit: 'mt', price: 2.5 }
+            ];
+            let est = 0;
+            document.getElementById('bomContainer').innerHTML = bom.map(b => {
+                const t = b.qty * b.price;
+                est += t;
+                return `<div class="flex justify-between border-b border-slate-100 pb-1"><span>${b.desc} (${b.qty} ${b.unit})</span><strong>${formatEuro(t)}</strong></div>`;
+            }).join('');
+            document.getElementById('bomEstimatedTotal').textContent = formatEuro(est);
+            window._lastBom = bom;
+        }
+
+        function importBomToQuote() {
+            const bom = window._lastBom || [];
+            bom.forEach(b => quoteItems.push({ desc: b.desc, qty: b.qty, unit: b.unit, price: b.price, discount: 0, vat: 22 }));
+            renderQuoteItems();
+            autoSaveDraft();
+            switchTab('quote');
+        }
+
+        function addQuoteItem() {
+            quoteItems.push({ desc: 'Nuova voce', qty: 1, unit: 'pz', price: 0, discount: 0, vat: 22 });
+            renderQuoteItems();
+            autoSaveDraft();
+        }
+        function updateQuoteItem(idx, field, val) {
+            const it = quoteItems[idx];
+            if (!it) return;
+            it[field] = (field === 'desc' || field === 'unit') ? val : (parseFloat(val) || 0);
+            renderQuoteItems();
+            autoSaveDraft();
+        }
+        function removeQuoteItem(idx) { quoteItems.splice(idx, 1); renderQuoteItems(); autoSaveDraft(); }
+
+        function renderQuoteItems() {
+            document.getElementById('quoteBadgeCount').textContent = quoteItems.length;
+            const tbody = document.getElementById('quoteItemsBody');
+            if (!quoteItems.length) {
+                tbody.innerHTML = '<tr><td colspan="8" class="py-6 text-center text-slate-400">Nessuna voce nel preventivo.</td></tr>';
+            } else {
+                tbody.innerHTML = quoteItems.map((it, idx) => {
+                    const gross = (it.qty || 0) * (it.price || 0);
+                    const net = gross * (1 - (it.discount || 0) / 100);
+                    return `<tr>
+                        <td class="p-2"><input value="${escapeHtml(it.desc)}" oninput="updateQuoteItem(${idx},'desc',this.value)" class="w-full border-b border-slate-200 bg-transparent outline-none"></td>
+                        <td class="p-2"><input type="number" step="0.5" value="${it.qty}" oninput="updateQuoteItem(${idx},'qty',this.value)" class="w-full text-right border rounded px-1.5 py-1"></td>
+                        <td class="p-2"><input value="${escapeHtml(it.unit)}" oninput="updateQuoteItem(${idx},'unit',this.value)" class="w-full text-center border rounded px-1.5 py-1"></td>
+                        <td class="p-2"><input type="number" step="0.01" value="${it.price}" oninput="updateQuoteItem(${idx},'price',this.value)" class="w-full text-right border rounded px-1.5 py-1"></td>
+                        <td class="p-2"><input type="number" value="${it.discount||0}" oninput="updateQuoteItem(${idx},'discount',this.value)" class="w-full text-right border rounded px-1.5 py-1"></td>
+                        <td class="p-2"><select onchange="updateQuoteItem(${idx},'vat',this.value)" class="w-full border rounded px-1 py-1"><option value="10" ${it.vat==10?'selected':''}>10%</option><option value="22" ${it.vat==22?'selected':''}>22%</option></select></td>
+                        <td class="p-2 text-right font-semibold">${formatEuro(net)}</td>
+                        <td class="p-2 text-center no-print"><button type="button" onclick="removeQuoteItem(${idx})" class="text-red-600 text-xs font-bold">X</button></td>
+                    </tr>`;
+                }).join('');
+            }
+            let gross = 0, disc = 0, net = 0, vatMap = {};
+            quoteItems.forEach(it => {
+                const g = (it.qty || 0) * (it.price || 0);
+                const d = g * ((it.discount || 0) / 100);
+                const n = g - d;
+                const v = n * ((it.vat || 22) / 100);
+                gross += g; disc += d; net += n;
+                vatMap[it.vat || 22] = (vatMap[it.vat || 22] || 0) + v;
+            });
+            const totVat = Object.values(vatMap).reduce((a, b) => a + b, 0);
+            document.getElementById('quoteGross').textContent = formatEuro(gross);
+            document.getElementById('quoteDiscount').textContent = '- ' + formatEuro(disc);
+            document.getElementById('quoteNet').textContent = formatEuro(net);
+            document.getElementById('vatBreakdownContainer').innerHTML = Object.entries(vatMap).map(([r, v]) => `<div class="flex justify-between"><span>IVA ${r}%</span><span>${formatEuro(v)}</span></div>`).join('');
+            document.getElementById('quoteTotal').textContent = formatEuro(net + totVat);
+            return net + totVat;
+        }
+
+        // Listino
+        function saveCatalogItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('catalogEditId').value || 'c' + Date.now();
+            const item = {
+                id,
+                name: document.getElementById('catalogName').value,
+                category: document.getElementById('catalogCategory').value,
+                unit: document.getElementById('catalogUnit').value,
+                price: parseFloat(document.getElementById('catalogPrice').value) || 0,
+                techSpec: document.getElementById('catalogTechSpec').value,
+                docUrl: document.getElementById('catalogDocUrl').value
+            };
+            const idx = catalog.findIndex(x => x.id === id);
+            if (idx >= 0) catalog[idx] = item; else catalog.push(item);
+            localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
+            e.target.reset();
+            document.getElementById('catalogEditId').value = '';
+            renderCatalog();
+            calculateAll();
+        }
+        function editCatalogItem(id) {
+            const it = catalog.find(x => x.id === id);
+            if (!it) return;
+            document.getElementById('catalogEditId').value = it.id;
+            document.getElementById('catalogName').value = it.name;
+            document.getElementById('catalogCategory').value = it.category;
+            document.getElementById('catalogUnit').value = it.unit;
+            document.getElementById('catalogPrice').value = it.price;
+            document.getElementById('catalogTechSpec').value = it.techSpec || '';
+            document.getElementById('catalogDocUrl').value = it.docUrl || '';
+        }
+        function deleteCatalogItem(id) {
+            catalog = catalog.filter(x => x.id !== id);
+            localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
+            renderCatalog();
+        }
+        function renderCatalog() {
+            const q = (document.getElementById('catalogSearch').value || '').toLowerCase();
+            const cat = document.getElementById('catalogCategoryFilter').value;
+            const list = catalog.filter(c => (cat === 'all' || c.category === cat) && c.name.toLowerCase().includes(q));
+            document.getElementById('catalogList').innerHTML = list.map(c => `
+                <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <div class="font-bold text-slate-900">${escapeHtml(c.name)}</div>
+                            <div class="font-bold text-cyan-700 whitespace-nowrap">${formatEuro(c.price)} / ${c.unit}</div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">${escapeHtml(c.techSpec || 'Nessuna scheda tecnica')}</div>
+                        ${c.docUrl ? `<a href="${escapeHtml(c.docUrl)}" target="_blank" class="text-xs text-cyan-600 underline">Apri scheda</a>` : ''}
+                    </div>
+                    <div class="flex gap-2 text-xs">
+                        <button type="button" onclick="addCatalogToQuote('${c.id}')" class="bg-cyan-600 text-white px-2.5 py-1 rounded-lg font-semibold">+ Preventivo</button>
+                        <button type="button" onclick="editCatalogItem('${c.id}')" class="bg-slate-100 px-2.5 py-1 rounded-lg">Modifica</button>
+                        <button type="button" onclick="deleteCatalogItem('${c.id}')" class="text-red-600 px-2 py-1">Elimina</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        function addCatalogToQuote(id) {
+            const c = catalog.find(x => x.id === id);
+            if (!c) return;
+            quoteItems.push({ desc: c.name + (c.techSpec ? ' (' + c.techSpec + ')' : ''), qty: 1, unit: c.unit, price: c.price, discount: 0, vat: 22 });
+            renderQuoteItems();
+            autoSaveDraft();
+            closeCatalogPickerModal();
+            switchTab('quote');
+        }
+        function openCatalogPickerModal() {
+            document.getElementById('catalogPickerList').innerHTML = catalog.map(c => `
+                <button type="button" onclick="addCatalogToQuote('${c.id}')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-cyan-500 flex justify-between">
+                    <span><strong>${escapeHtml(c.name)}</strong><br><span class="text-xs text-slate-500">${c.category}</span></span>
+                    <span class="font-bold text-cyan-700">${formatEuro(c.price)}/${c.unit}</span>
+                </button>
+            `).join('');
+            document.getElementById('catalogPickerModal').classList.remove('hidden');
+        }
+        function closeCatalogPickerModal() { document.getElementById('catalogPickerModal').classList.add('hidden'); }
+
+        // Pianta
+        function initPlanCanvas() {
+            const canvas = document.getElementById('planCanvas');
+            planCtx = canvas.getContext('2d');
+            drawPlanGrid();
+            const getPos = e => {
+                const r = canvas.getBoundingClientRect();
+                const t = e.touches ? e.touches[0] : e;
+                return { x: (t.clientX - r.left) * (canvas.width / r.width), y: (t.clientY - r.top) * (canvas.height / r.height) };
+            };
+            canvas.addEventListener('pointerdown', e => { drawing = true; startPt = getPos(e); planCtx.beginPath(); planCtx.moveTo(startPt.x, startPt.y); });
+            canvas.addEventListener('pointermove', e => {
+                if (!drawing) return;
+                const p = getPos(e);
+                if (planTool === 'free') {
+                    planCtx.lineWidth = 2; planCtx.strokeStyle = '#0f172a'; planCtx.lineTo(p.x, p.y); planCtx.stroke();
+                } else if (planTool === 'eraser') {
+                    planCtx.clearRect(p.x - 12, p.y - 12, 24, 24);
+                }
+            });
+            canvas.addEventListener('pointerup', e => {
+                if (!drawing) return;
+                drawing = false;
+                const p = getPos(e);
+                planCtx.lineWidth = 3; planCtx.strokeStyle = '#0f172a';
+                if (planTool === 'line') { planCtx.beginPath(); planCtx.moveTo(startPt.x, startPt.y); planCtx.lineTo(p.x, p.y); planCtx.stroke(); }
+                if (planTool === 'rect') { planCtx.strokeRect(startPt.x, startPt.y, p.x - startPt.x, p.y - startPt.y); }
+            });
+        }
+        function setPlanTool(t) { planTool = t; }
+        function drawPlanGrid() {
+            if (!planCtx) return;
+            const c = planCtx.canvas;
+            planCtx.save();
+            planCtx.strokeStyle = '#f1f5f9';
+            planCtx.lineWidth = 1;
+            for (let x = 0; x < c.width; x += 24) { planCtx.beginPath(); planCtx.moveTo(x, 0); planCtx.lineTo(x, c.height); planCtx.stroke(); }
+            for (let y = 0; y < c.height; y += 24) { planCtx.beginPath(); planCtx.moveTo(0, y); planCtx.lineTo(c.width, y); planCtx.stroke(); }
+            planSymbols.forEach(s => {
+                planCtx.fillStyle = s.color;
+                planCtx.fillRect(s.x - 18, s.y - 14, 36, 28);
+                planCtx.fillStyle = '#fff';
+                planCtx.font = 'bold 12px sans-serif';
+                planCtx.textAlign = 'center';
+                planCtx.textBaseline = 'middle';
+                planCtx.fillText(s.label, s.x, s.y);
+            });
+            planCtx.restore();
+        }
+        function addPlanSymbol(label) {
+            const colors = { UI: '#0891b2', UE: '#0f172a', AC: '#dc2626', AF: '#2563eb' };
+            planSymbols.push({ label, color: colors[label] || '#0f172a', x: 120 + planSymbols.length * 45, y: 120 });
+            drawPlanGrid();
+        }
+        function clearPlan() { planSymbols = []; planCtx.clearRect(0, 0, planCtx.canvas.width, planCtx.canvas.height); drawPlanGrid(); }
+        function downloadPlanPng() {
+            const a = document.createElement('a');
+            a.download = 'pianta_impianto.png';
+            a.href = document.getElementById('planCanvas').toDataURL('image/png');
+            a.click();
+        }
+
+        // Attrezzatura
+        function renderTools() {
+            const done = tools.filter(t => t.checked).length;
+            document.getElementById('toolsBadge').textContent = `${done}/${tools.length}`;
+            document.getElementById('toolsList').innerHTML = tools.map((t, i) => `
+                <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                    <span class="flex items-center gap-2 text-sm"><input type="checkbox" ${t.checked?'checked':''} onchange="tools[${i}].checked=this.checked;localStorage.setItem(TOOLS_KEY,JSON.stringify(tools));renderTools()"><strong>${escapeHtml(t.name)}</strong> <span class="text-xs text-slate-500">(${escapeHtml(t.cat)})</span></span>
+                    <button type="button" onclick="event.preventDefault();tools.splice(${i},1);localStorage.setItem(TOOLS_KEY,JSON.stringify(tools));renderTools()" class="text-xs text-red-600">X</button>
+                </label>
+            `).join('');
+        }
+        function addTool(e) {
+            e.preventDefault();
+            tools.push({ id: 't' + Date.now(), name: document.getElementById('newToolName').value, cat: document.getElementById('newToolCat').value || 'Generale', checked: false });
+            localStorage.setItem(TOOLS_KEY, JSON.stringify(tools));
+            e.target.reset();
+            renderTools();
+        }
+        function resetToolsChecks() { tools.forEach(t => t.checked = false); localStorage.setItem(TOOLS_KEY, JSON.stringify(tools)); renderTools(); }
+
+        // Storico
+        function archiveCurrentQuote() {
+            const total = renderQuoteItems();
+            archiveList.unshift({
+                id: 'a' + Date.now(),
+                date: new Date().toLocaleDateString('it-IT'),
+                client: document.getElementById('clientName').value || 'Cliente senza nome',
+                type: document.getElementById('interventionType').value,
+                status: 'pending',
+                total,
+                items: JSON.parse(JSON.stringify(quoteItems))
+            });
+            localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archiveList));
+            renderArchive();
+            switchTab('archive');
+        }
+        function setArchiveStatus(id, status) {
+            const it = archiveList.find(x => x.id === id);
+            if (it) { it.status = status; localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archiveList)); renderArchive(); }
+        }
+        function loadArchivedQuote(id) {
+            const it = archiveList.find(x => x.id === id);
+            if (!it) return;
+            document.getElementById('clientName').value = it.client;
+            document.getElementById('interventionType').value = it.type;
+            quoteItems = JSON.parse(JSON.stringify(it.items || []));
+            toggleMaintenanceBox();
+            renderQuoteItems();
+            autoSaveDraft();
+            switchTab('quote');
+        }
+        function deleteArchive(id) { archiveList = archiveList.filter(x => x.id !== id); localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archiveList)); renderArchive(); }
+        function renderArchive() {
+            let acc = 0, pen = 0, rej = 0;
+            archiveList.forEach(a => { if (a.status === 'accepted') acc += a.total; else if (a.status === 'rejected') rej += a.total; else pen += a.total; });
+            document.getElementById('statAccepted').textContent = formatEuro(acc);
+            document.getElementById('statPending').textContent = formatEuro(pen);
+            document.getElementById('statRejected').textContent = formatEuro(rej);
+            document.getElementById('archiveList').innerHTML = archiveList.map(a => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div><div class="font-bold">${escapeHtml(a.client)} <span class="text-xs text-slate-500">(${a.date} · ${escapeHtml(a.type)})</span></div><div class="text-sm font-semibold text-cyan-700">${formatEuro(a.total)}</div></div>
+                    <div class="flex gap-2">
+                        <select onchange="setArchiveStatus('${a.id}',this.value)" class="rounded-lg border px-2 py-1 text-xs">
+                            <option value="pending" ${a.status==='pending'?'selected':''}>In attesa</option>
+                            <option value="accepted" ${a.status==='accepted'?'selected':''}>Accettato</option>
+                            <option value="rejected" ${a.status==='rejected'?'selected':''}>Rifiutato</option>
+                        </select>
+                        <button type="button" onclick="loadArchivedQuote('${a.id}')" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-semibold">Apri</button>
+                        <button type="button" onclick="deleteArchive('${a.id}')" class="px-2 py-1 text-red-600 text-xs">Elimina</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Rapporti
+        function saveReport(e) {
+            e.preventDefault();
+            const h = parseFloat(document.getElementById('repHours').value) || 0;
+            const r = parseFloat(document.getElementById('repRate').value) || 0;
+            reportsList.unshift({
+                id: 'r' + Date.now(),
+                client: document.getElementById('repClient').value,
+                date: document.getElementById('repDate').value,
+                type: document.getElementById('repType').value,
+                desc: document.getElementById('repDesc').value,
+                parts: document.getElementById('repParts').value,
+                hours: h,
+                total: h * r
+            });
+            localStorage.setItem(REPORTS_KEY, JSON.stringify(reportsList));
+            e.target.reset();
+            renderReports();
+        }
+        function renderReports() {
+            document.getElementById('reportsList').innerHTML = reportsList.map(r => `
+                <div class="border border-slate-200 rounded-xl p-3 text-sm flex justify-between gap-2">
+                    <div><strong>${escapeHtml(r.client)}</strong> (${r.date} · ${r.type} · ${r.hours}h)<div class="text-slate-600">${escapeHtml(r.desc)}</div>${r.parts?`<div class="text-xs text-slate-500">Pezzi: ${escapeHtml(r.parts)}</div>`:''}</div>
+                    <strong class="text-cyan-700">${formatEuro(r.total)}</strong>
+                </div>
+            `).join('');
+        }
+
+        // Agenda
+        function addAppointment(e) {
+            e.preventDefault();
+            agendaList.push({
+                id: 'ag' + Date.now(),
+                date: document.getElementById('appDate').value,
+                time: document.getElementById('appTime').value,
+                client: document.getElementById('appClient').value,
+                note: document.getElementById('appNote').value,
+                done: false
+            });
+            agendaList.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+            localStorage.setItem(AGENDA_KEY, JSON.stringify(agendaList));
+            document.getElementById('appClient').value = '';
+            document.getElementById('appNote').value = '';
+            renderAgenda();
+        }
+        function showAllAgenda() { showAllAgendaFlag = !showAllAgendaFlag; renderAgenda(); }
+        function renderAgenda() {
+            const today = new Date().toISOString().slice(0, 10);
+            const filterDate = document.getElementById('agendaDateFilter').value;
+            const remainingToday = agendaList.filter(a => a.date === today && !a.done).length;
+            document.getElementById('agendaBadge').textContent = remainingToday;
+            const list = showAllAgendaFlag ? agendaList : agendaList.filter(a => a.date === filterDate);
+            document.getElementById('agendaList').innerHTML = list.map(a => `
+                <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 ${a.done?'bg-emerald-50/50':'bg-white'}">
+                    <label class="flex items-center gap-3 text-sm cursor-pointer">
+                        <input type="checkbox" ${a.done?'checked':''} onchange="toggleAppDone('${a.id}')">
+                        <span><strong>${a.time}</strong> (${a.date}) — ${escapeHtml(a.client)} <span class="text-slate-500">${escapeHtml(a.note)}</span></span>
+                    </label>
+                    <button type="button" onclick="deleteApp('${a.id}')" class="text-xs text-red-600">Elimina</button>
+                </div>
+            `).join('');
+        }
+        function toggleAppDone(id) { const a = agendaList.find(x => x.id === id); if (a) { a.done = !a.done; localStorage.setItem(AGENDA_KEY, JSON.stringify(agendaList)); renderAgenda(); } }
+        function deleteApp(id) { agendaList = agendaList.filter(x => x.id !== id); localStorage.setItem(AGENDA_KEY, JSON.stringify(agendaList)); renderAgenda(); }
+
+        // Idraulica
+        function calcHydro() {
+            const af = parseInt(document.getElementById('hydroAf').value) || 0;
+            const ac = parseInt(document.getElementById('hydroAc').value) || 0;
+            const pipe = parseFloat(document.getElementById('hydroPipe').value) || 0;
+            const valves = parseInt(document.getElementById('hydroValves').value) || 0;
+            const est = pipe * findCatalogPrice('idraulica', 2.9) + valves * 68 + (af + ac) * 35;
+            document.getElementById('hydroSummary').textContent = `Totale ${af + ac} punti acqua · ${pipe} mt multistrato · Stima ${formatEuro(est)}`;
+            window._lastHydro = [
+                { desc: 'Tubazione multistrato 16x2', qty: pipe, unit: 'mt', price: findCatalogPrice('idraulica', 2.9), discount: 0, vat: 10 },
+                { desc: 'Collettori / valvole', qty: valves, unit: 'pz', price: 68, discount: 0, vat: 10 },
+                { desc: 'Predisposizione punti acqua AF/AC', qty: af + ac, unit: 'pz', price: 35, discount: 0, vat: 10 }
+            ];
+        }
+        function importHydroToQuote() {
+            (window._lastHydro || []).forEach(x => quoteItems.push({ ...x }));
+            renderQuoteItems();
+            autoSaveDraft();
+            switchTab('quote');
+        }
+
+        window.onload = function() {
+            loadAll();
+            toggleMaintenanceBox();
+            renderRooms();
+            calculateAll();
+            renderQuoteItems();
+            renderCatalog();
+            initPlanCanvas();
+            renderTools();
+            renderArchive();
+            renderReports();
+            renderAgenda();
+            calcHydro();
+            switchTab('home');
+        };
+    </script>
+</body>
+</html>
