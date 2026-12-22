@@ -90,19 +90,48 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-slate-900">
-  <!-- Header -->
+  <!-- Header Blu Savoia -->
   <header class="header-savoia sticky top-0 z-40 backdrop-blur border-b text-white">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center font-extrabold text-white shadow">
-          CP
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3">
+      <!-- Top Row: Logo + Title + Sync Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center font-extrabold text-white shadow">
+            CP
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Clima Pro</h1>
+            <p class="text-xs text-sky-100">Preventivi, Pianta 2D/3D Clima &amp; Idraulica, Rapporto &amp; Agenda</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Clima Pro</h1>
-          <p class="text-xs text-sky-100">Preventivi, Pianta 2D/3D Clima &amp; Idraulica, Rapporto &amp; Agenda</p>
+
+        <!-- Controlli Sync & Backup JSON -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Badge Stato Sincronizzazione -->
+          <div id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/25 text-xs font-semibold text-white">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span id="syncText">Offline (locale)</span>
+          </div>
+
+          <!-- Esporta JSON -->
+          <button id="exportJsonBtn" type="button" title="Esporta backup completo JSON" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition whitespace-nowrap">
+            ⬇ Esporta JSON
+          </button>
+
+          <!-- Importa JSON -->
+          <label for="importJsonInput" title="Importa backup JSON" class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition whitespace-nowrap">
+            ⬆ Importa JSON
+          </label>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+
+          <!-- Login / Logout -->
+          <button id="authActionBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white text-[#004b8d] hover:bg-sky-50 text-xs font-bold shadow-sm transition whitespace-nowrap">
+            Accedi
+          </button>
         </div>
       </div>
 
+      <!-- Navigation Bar -->
       <nav class="flex items-center gap-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0" aria-label="Sezioni">
         <button data-section="home" class="nav-btn active px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">Home</button>
         <button data-section="quote" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">1. Preventivo</button>
@@ -118,6 +147,54 @@
     </div>
   </header>
 
+  <!-- Modale Login / Registrazione Firebase -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Sincronizzazione Cloud</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Accedi con lo stesso account su computer e telefono per vedere gli stessi dati in tempo reale.</p>
+        </div>
+        <button id="closeAuthModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
+      </div>
+
+      <div id="authLoggedOutView" class="space-y-3">
+        <div>
+          <label for="authEmailInput" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+          <input id="authEmailInput" type="email" placeholder="nome@esempio.it" class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label for="authPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <input id="authPasswordInput" type="password" placeholder="Minimo 6 caratteri" class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500" />
+        </div>
+        <div id="authErrorMsg" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="emailLoginBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-sm font-semibold text-white transition">Accedi</button>
+          <button id="emailSignupBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-slate-800 border border-slate-300 transition">Registrati</button>
+        </div>
+        <div class="relative py-2">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+          <div class="relative flex justify-center text-xs"><span class="bg-white px-2 text-slate-400">oppure</span></div>
+        </div>
+        <button id="anonLoginBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold transition">
+          Continua con sessione Cloud rapida
+        </button>
+      </div>
+
+      <div id="authLoggedInView" class="hidden space-y-3">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+          <div class="font-bold">Account connesso</div>
+          <div id="authUserEmail" class="break-all"></div>
+          <div class="text-[11px] text-emerald-700">ID utente: <span id="authUserId" class="font-mono break-all"></span></div>
+        </div>
+        <div class="flex gap-2">
+          <button id="forcePushSyncBtn" type="button" class="flex-1 px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition">Salva ora nel Cloud</button>
+          <button id="logoutBtn" type="button" class="flex-1 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 border border-rose-200 transition">Esci</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
     <!-- HOME -->
@@ -126,7 +203,7 @@
         <div class="space-y-1.5">
           <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Dashboard Cantiere</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Benvenuto in Clima Pro</h2>
-          <p class="text-sm text-slate-600 max-w-2xl">Gestisci preventivi, listino, schemi di pianta 2D/3D separati per Clima e Idraulica, rapporti di intervento e agenda in un unico spazio.</p>
+          <p class="text-sm text-slate-600 max-w-2xl">Gestisci preventivi, listino, schemi di pianta 2D/3D separati per Clima e Idraulica, rapporti di intervento e agenda con sincronizzazione tra PC e smartphone.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button data-jump="quote" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-sm font-semibold text-white transition">Nuovo Preventivo</button>
@@ -257,7 +334,7 @@
         </div>
 
         <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="text-xs text-slate-500">I dati vengono salvati automaticamente nel browser.</div>
+          <div class="text-xs text-slate-500">I dati vengono salvati automaticamente in locale e sincronizzati nel Cloud.</div>
           <div class="space-y-1 text-right">
             <div class="text-sm text-slate-600">Imponibile: <span id="quoteSubtotal" class="font-semibold text-slate-900">0,00 €</span></div>
             <div class="text-sm text-slate-600">IVA: <span id="quoteVatAmount" class="font-semibold text-slate-900">0,00 €</span></div>
@@ -284,7 +361,6 @@
     <!-- 3. PIANTA 2D/3D -->
     <section id="section-plan" class="app-section hidden space-y-4">
       <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-        <!-- Selettore Clima / Idraulica -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
             <h2 class="text-xl font-bold text-slate-900">Pianta &amp; Schema Impianto (2D / 3D)</h2>
@@ -307,7 +383,6 @@
 
         <!-- Toolbar -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Strumenti Clima -->
           <div id="climaTools" class="flex flex-wrap items-center gap-1.5">
             <button data-tool="room" class="tool-btn active px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Stanza</button>
             <button data-tool="line" class="tool-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Riga Dritta</button>
@@ -316,7 +391,6 @@
             <button data-tool="core" class="tool-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Carotata</button>
           </div>
 
-          <!-- Strumenti Idraulica -->
           <div id="hydroTools" class="hidden flex flex-wrap items-center gap-1.5">
             <button data-tool="hydro_pt" class="tool-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Punto Acqua</button>
             <button data-tool="hydro_col" class="tool-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Collettore</button>
@@ -339,7 +413,6 @@
             </select>
           </div>
 
-          <!-- Strumenti Comuni -->
           <button data-tool="measure" class="tool-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Misura (Tratt. Bianca)</button>
           <button data-tool="text" class="tool-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">Testo</button>
           <button data-tool="recolor" class="tool-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold">🎨 Colora</button>
@@ -355,7 +428,6 @@
           </div>
         </div>
 
-        <!-- Parametri extra -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
           <div>
             <label class="text-slate-600 block mb-1">Misura</label>
@@ -382,12 +454,10 @@
           </div>
         </div>
 
-        <!-- Canvas 2D -->
         <div id="plan2DWrapper">
           <canvas id="planCanvas" width="1100" height="500"></canvas>
         </div>
 
-        <!-- Container 3D -->
         <div id="plan3DContainer" class="hidden">
           <div class="absolute top-3 left-3 z-10 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200">
             Trascina per ruotare • Rotellina per zoom • In <b>Costruzione</b> clicca pavimento o muri
@@ -415,7 +485,6 @@
           </div>
         </div>
 
-        <!-- Form inserimento libretto -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <input id="manualBrandInput" type="text" placeholder="Marca (es. Daikin)" class="rounded-xl bg-white border border-slate-300 px-3 py-2.5 text-sm text-slate-900" />
           <input id="manualModelInput" type="text" placeholder="Modello (es. FTXM35R)" class="rounded-xl bg-white border border-slate-300 px-3 py-2.5 text-sm text-slate-900" />
@@ -425,7 +494,6 @@
           <button id="addManualBtn" class="rounded-xl bg-sky-600 hover:bg-sky-500 text-sm font-semibold text-white py-2.5 px-4 transition">+ Salva Libretto</button>
         </div>
 
-        <!-- Elenco raggruppato per Marca e Modello -->
         <div id="manualsList" class="space-y-4"></div>
       </div>
     </section>
@@ -562,7 +630,24 @@
 
   <div id="toast" class="toast-msg px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-lg pointer-events-none"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     const STORAGE_KEY = 'clima_pro_state_v1';
     const HYDRO_COLORS = {
       cold: '#3b82f6',   // Acqua fredda - Blu
@@ -615,9 +700,21 @@
       tools: [{ name: 'Pompa del vuoto', checked: false }],
       report: { client: '', tech: '', serial: '', notes: '' },
       agenda: [],
-      notes: ''
+      notes: '',
+      updatedAt: 0
     };
 
+    // Variabili Firebase Cloud
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+    let cloudPushTimer = null;
+    let isApplyingRemoteState = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'clima-pro-app';
+
+    // Variabili Pianta 2D/3D
     let planTool = 'room';
     let planColor = '#0284c7';
     let planZoom = 1;
@@ -625,7 +722,6 @@
     let start2D = null;
     let current2D = null;
 
-    // 3D state
     let isPlan3DActive = false;
     let isPlan3DBuildMode = false;
     let scene3D, camera3D, renderer3D, animFrame3D;
@@ -636,20 +732,65 @@
     let dragStart3D = { x: 0, y: 0 };
     let pointerDownPos3D = { x: 0, y: 0 };
 
+    function setSyncStatus(status, label) {
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncText');
+      if (!dot || !text) return;
+      dot.className = 'w-2 h-2 rounded-full';
+      if (status === 'connected') {
+        dot.classList.add('bg-emerald-400');
+      } else if (status === 'syncing') {
+        dot.classList.add('bg-sky-300', 'animate-pulse');
+      } else {
+        dot.classList.add('bg-amber-300');
+      }
+      text.textContent = label;
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
     function formatEuro(n) {
       return (Number(n) || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
     }
 
-    function saveState() {
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function applyStateObject(parsed) {
+      if (!parsed || typeof parsed !== 'object') return;
+      Object.assign(state, parsed);
+      state.clientProfile = Object.assign({
+        type: 'Privato',
+        taxId: '',
+        phone: '',
+        email: '',
+        propertyType: 'Appartamento',
+        priority: 'Bilanciato',
+        paymentPref: '',
+        notes: ''
+      }, parsed.clientProfile || {});
+      state.planShapesByDomain = Object.assign({ clima: [], idraulica: [] }, parsed.planShapesByDomain || {});
+      if (!Array.isArray(state.quoteRows)) state.quoteRows = [];
+      if (!Array.isArray(state.catalog)) state.catalog = [];
+      if (!Array.isArray(state.manuals)) state.manuals = [];
+      if (!Array.isArray(state.tools)) state.tools = [];
+      if (!Array.isArray(state.agenda)) state.agenda = [];
+      if (!state.report || typeof state.report !== 'object') state.report = { client: '', tech: '', serial: '', notes: '' };
+    }
+
+    function saveLocalCache() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -657,28 +798,203 @@
       }
     }
 
-    function loadState() {
+    function loadLocalCache() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
-        const parsed = JSON.parse(raw);
-        Object.assign(state, parsed);
-        state.clientProfile = Object.assign({
-          type: 'Privato',
-          taxId: '',
-          phone: '',
-          email: '',
-          propertyType: 'Appartamento',
-          priority: 'Bilanciato',
-          paymentPref: '',
-          notes: ''
-        }, parsed.clientProfile || {});
-        state.planShapesByDomain = Object.assign({ clima: [], idraulica: [] }, parsed.planShapesByDomain || {});
+        applyStateObject(JSON.parse(raw));
       } catch (e) {
-        console.warn('Lettura stato fallita:', e);
+        console.warn('Lettura stato locale fallita:', e);
       }
     }
 
+    async function pushStateToCloud(immediate = false) {
+      if (!db || !currentUser) return;
+      const doWrite = async () => {
+        try {
+          setSyncStatus('syncing', 'In sincronizzazione...');
+          const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'clima_pro', 'state');
+          await setDoc(userDocRef, {
+            payload: JSON.stringify(state),
+            updatedAt: state.updatedAt || Date.now()
+          }, { merge: true });
+          setSyncStatus('connected', 'Connesso (Cloud)');
+        } catch (err) {
+          console.warn('Errore scrittura Firestore:', err);
+          setSyncStatus('offline', 'Errore sync');
+        }
+      };
+
+      clearTimeout(cloudPushTimer);
+      if (immediate) {
+        await doWrite();
+      } else {
+        cloudPushTimer = setTimeout(doWrite, 450);
+      }
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      saveLocalCache();
+      if (!isApplyingRemoteState && currentUser && db) {
+        pushStateToCloud(false);
+      }
+    }
+
+    function syncAllUI() {
+      document.getElementById('repClient').value = state.report.client || '';
+      document.getElementById('repTech').value = state.report.tech || '';
+      document.getElementById('repSerial').value = state.report.serial || '';
+      document.getElementById('repNotes').value = state.report.notes || '';
+      document.getElementById('generalNotes').value = state.notes || '';
+
+      renderQuote();
+      renderCatalog();
+      renderManuals();
+      computeBtu();
+      renderTools();
+      renderAgenda();
+      updatePlanDomainUI();
+      updateHomeStats();
+      redrawPlan();
+      if (isPlan3DActive) rebuildPlan3DScene();
+    }
+
+    function subscribeToCloudState(user) {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      if (!db || !user) return;
+
+      const userDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'clima_pro', 'state');
+      setSyncStatus('syncing', 'Connessione Cloud...');
+      unsubscribeSnapshot = onSnapshot(userDocRef, (snapshot) => {
+        if (!snapshot.exists()) {
+          setSyncStatus('connected', 'Connesso (Cloud)');
+          return;
+        }
+        const data = snapshot.data();
+        if (!data || !data.payload) {
+          setSyncStatus('connected', 'Connesso (Cloud)');
+          return;
+        }
+        try {
+          const remoteState = JSON.parse(data.payload);
+          const remoteTime = Number(data.updatedAt || remoteState.updatedAt || 0);
+          if (remoteTime > (Number(state.updatedAt) || 0)) {
+            isApplyingRemoteState = true;
+            applyStateObject(remoteState);
+            state.updatedAt = remoteTime;
+            saveLocalCache();
+            syncAllUI();
+            isApplyingRemoteState = false;
+            showToast('Dati aggiornati dal Cloud');
+          }
+          setSyncStatus('connected', 'Connesso (Cloud)');
+        } catch (err) {
+          console.warn('Errore parsing snapshot Cloud:', err);
+          setSyncStatus('offline', 'Errore dati Cloud');
+        }
+      }, (error) => {
+        console.warn('Errore listener onSnapshot:', error);
+        setSyncStatus('offline', 'Offline (locale)');
+      });
+    }
+
+    function updateAuthUI(user) {
+      const actionBtn = document.getElementById('authActionBtn');
+      const loggedOutView = document.getElementById('authLoggedOutView');
+      const loggedInView = document.getElementById('authLoggedInView');
+      const userEmailEl = document.getElementById('authUserEmail');
+      const userIdEl = document.getElementById('authUserId');
+
+      if (user) {
+        if (actionBtn) actionBtn.textContent = user.isAnonymous ? 'Cloud Attivo' : 'Account';
+        loggedOutView?.classList.add('hidden');
+        loggedInView?.classList.remove('hidden');
+        if (userEmailEl) userEmailEl.textContent = user.email || 'Sessione Cloud anonima';
+        if (userIdEl) userIdEl.textContent = user.uid;
+      } else {
+        if (actionBtn) actionBtn.textContent = 'Accedi';
+        loggedOutView?.classList.remove('hidden');
+        loggedInView?.classList.add('hidden');
+        setSyncStatus('offline', 'Offline (locale)');
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setSyncStatus('offline', 'Offline (locale)');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        firebaseApp = initializeApp(firebaseConfig);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          updateAuthUI(user);
+          if (user) {
+            subscribeToCloudState(user);
+          } else if (unsubscribeSnapshot) {
+            unsubscribeSnapshot();
+            unsubscribeSnapshot = null;
+          }
+        });
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.warn('Firebase non inizializzato:', err);
+        setSyncStatus('offline', 'Offline (locale)');
+      }
+    }
+
+    // Esporta / Importa JSON
+    function exportJsonBackup() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `clima-pro-backup-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON esportato');
+      } catch (err) {
+        console.warn('Errore export JSON:', err);
+        showToast('Errore durante esportazione JSON');
+      }
+    }
+
+    function importJsonBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          applyStateObject(parsed);
+          saveState();
+          syncAllUI();
+          showToast('Backup JSON importato');
+        } catch (err) {
+          console.warn('File JSON non valido:', err);
+          showToast('File JSON non valido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Navigazione
     function showSection(name) {
       document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById('section-' + name);
@@ -711,6 +1027,16 @@
     }
 
     // Preventivo
+    function updateQuoteTotalsOnly() {
+      const subtotal = state.quoteRows.reduce((acc, r) => acc + (Number(r.qty) || 0) * (Number(r.price) || 0), 0);
+      const vatAmount = subtotal * ((Number(state.vat) || 0) / 100);
+      const total = subtotal + vatAmount;
+      document.getElementById('quoteSubtotal').textContent = formatEuro(subtotal);
+      document.getElementById('quoteVatAmount').textContent = formatEuro(vatAmount);
+      document.getElementById('quoteTotal').textContent = formatEuro(total);
+      updateHomeStats();
+    }
+
     function renderQuote() {
       document.getElementById('quoteClient').value = state.client || '';
       document.getElementById('quoteAddress').value = state.address || '';
@@ -735,10 +1061,10 @@
         const tr = document.createElement('tr');
         const rowTotal = (Number(row.qty) || 0) * (Number(row.price) || 0);
         tr.innerHTML = `
-          <td class="py-2 pr-3"><input data-idx="${idx}" data-field="desc" type="text" value="${(row.desc || '').replace(/"/g, '&quot;')}" class="w-full rounded-lg bg-white border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900" /></td>
+          <td class="py-2 pr-3"><input data-idx="${idx}" data-field="desc" type="text" value="${escapeHtml(row.desc)}" class="w-full rounded-lg bg-white border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900" /></td>
           <td class="py-2 px-2"><input data-idx="${idx}" data-field="qty" type="number" min="0" step="1" value="${row.qty ?? 1}" class="w-full rounded-lg bg-white border border-slate-300 px-2 py-1.5 text-sm text-slate-900" /></td>
           <td class="py-2 px-2"><input data-idx="${idx}" data-field="price" type="number" min="0" step="0.01" value="${row.price ?? 0}" class="w-full rounded-lg bg-white border border-slate-300 px-2 py-1.5 text-sm text-slate-900" /></td>
-          <td class="py-2 px-2 text-right font-semibold text-slate-900">${formatEuro(rowTotal)}</td>
+          <td class="py-2 px-2 text-right font-semibold text-slate-900" data-row-total="${idx}">${formatEuro(rowTotal)}</td>
           <td class="py-2 pl-2 text-right"><button data-del="${idx}" class="text-rose-600 hover:text-rose-500 font-bold px-2">✕</button></td>
         `;
         tbody.appendChild(tr);
@@ -750,8 +1076,12 @@
           const f = e.target.dataset.field;
           if (!state.quoteRows[i]) return;
           state.quoteRows[i][f] = f === 'desc' ? e.target.value : (Number(e.target.value) || 0);
+          const cell = tbody.querySelector(`[data-row-total="${i}"]`);
+          if (cell) {
+            cell.textContent = formatEuro((Number(state.quoteRows[i].qty) || 0) * (Number(state.quoteRows[i].price) || 0));
+          }
           saveState();
-          renderQuote();
+          updateQuoteTotalsOnly();
         });
       });
       tbody.querySelectorAll('button[data-del]').forEach(btn => {
@@ -763,13 +1093,7 @@
         });
       });
 
-      const subtotal = state.quoteRows.reduce((acc, r) => acc + (Number(r.qty) || 0) * (Number(r.price) || 0), 0);
-      const vatAmount = subtotal * ((Number(state.vat) || 0) / 100);
-      const total = subtotal + vatAmount;
-      document.getElementById('quoteSubtotal').textContent = formatEuro(subtotal);
-      document.getElementById('quoteVatAmount').textContent = formatEuro(vatAmount);
-      document.getElementById('quoteTotal').textContent = formatEuro(total);
-      updateHomeStats();
+      updateQuoteTotalsOnly();
     }
 
     // Listino
@@ -782,7 +1106,7 @@
         card.className = 'flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200';
         card.innerHTML = `
           <div>
-            <div class="font-semibold text-sm text-slate-900">${item.name}</div>
+            <div class="font-semibold text-sm text-slate-900">${escapeHtml(item.name)}</div>
             <div class="text-xs text-slate-500">${formatEuro(item.price)}</div>
           </div>
           <div class="flex items-center gap-2">
@@ -811,7 +1135,7 @@
       });
     }
 
-    // Manuali Uso e Manutenzione
+    // Manuali
     function syncManualFilters() {
       const brandSel = document.getElementById('manualBrandFilter');
       const modelSel = document.getElementById('manualModelFilter');
@@ -821,12 +1145,12 @@
       const manuals = Array.isArray(state.manuals) ? state.manuals : [];
 
       const brands = [...new Set(manuals.map(m => m.brand).filter(Boolean))].sort();
-      brandSel.innerHTML = '<option value="">Tutte le marche</option>' + brands.map(b => `<option value="${b.replace(/"/g, '&quot;')}">${b}</option>`).join('');
+      brandSel.innerHTML = '<option value="">Tutte le marche</option>' + brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
       if (brands.includes(prevBrand)) brandSel.value = prevBrand;
 
       const filteredForModels = brandSel.value ? manuals.filter(m => m.brand === brandSel.value) : manuals;
       const models = [...new Set(filteredForModels.map(m => m.model).filter(Boolean))].sort();
-      modelSel.innerHTML = '<option value="">Tutti i modelli</option>' + models.map(m => `<option value="${m.replace(/"/g, '&quot;')}">${m}</option>`).join('');
+      modelSel.innerHTML = '<option value="">Tutti i modelli</option>' + models.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
       if (models.includes(prevModel)) modelSel.value = prevModel;
     }
 
@@ -862,20 +1186,22 @@
       container.innerHTML = Object.entries(grouped).map(([groupTitle, items]) => `
         <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
           <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <span class="font-bold text-sm text-slate-900">${groupTitle}</span>
+            <span class="font-bold text-sm text-slate-900">${escapeHtml(groupTitle)}</span>
             <span class="text-xs text-slate-500">${items.length}</span>
           </div>
           <div class="divide-y divide-slate-200">
-            ${items.map(m => `
+            ${items.map(m => {
+              const safeUrl = (m.url && /^https?:\/\//i.test(m.url)) ? m.url : '';
+              return `
               <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1">
-                  <div class="text-xs font-semibold text-sky-700">${m.category || 'Libretto Uso e Manutenzione'}</div>
-                  <div class="text-sm text-slate-700">${m.notes || 'Nessuna nota aggiuntiva.'}</div>
-                  ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-blue-600 hover:underline">Apri scheda / PDF ↗</a>` : ''}
+                  <div class="text-xs font-semibold text-sky-700">${escapeHtml(m.category || 'Libretto Uso e Manutenzione')}</div>
+                  <div class="text-sm text-slate-700">${escapeHtml(m.notes || 'Nessuna nota aggiuntiva.')}</div>
+                  ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-blue-600 hover:underline">Apri scheda / PDF ↗</a>` : ''}
                 </div>
-                <button data-del-manual="${m.id}" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 border border-rose-200">Elimina</button>
-              </div>
-            `).join('')}
+                <button data-del-manual="${escapeHtml(m.id)}" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 border border-rose-200">Elimina</button>
+              </div>`;
+            }).join('')}
           </div>
         </div>
       `).join('');
@@ -932,7 +1258,7 @@
         row.innerHTML = `
           <span class="flex items-center gap-2.5 text-sm text-slate-900">
             <input type="checkbox" ${t.checked ? 'checked' : ''} class="rounded border-slate-300" />
-            <span class="${t.checked ? 'line-through text-slate-400' : ''}">${t.name}</span>
+            <span class="${t.checked ? 'line-through text-slate-400' : ''}">${escapeHtml(t.name)}</span>
           </span>
           <button type="button" data-del-tool="${idx}" class="text-xs font-semibold text-rose-600 hover:underline">Rimuovi</button>
         `;
@@ -960,7 +1286,7 @@
         const div = document.createElement('div');
         div.className = 'flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm';
         div.innerHTML = `
-          <div><span class="font-bold text-sky-700">${item.date || '--'} ${item.time || ''}</span> — <span class="text-slate-900">${item.task}</span></div>
+          <div><span class="font-bold text-sky-700">${escapeHtml(item.date || '--')} ${escapeHtml(item.time || '')}</span> — <span class="text-slate-900">${escapeHtml(item.task)}</span></div>
           <button data-del-ag="${idx}" class="text-xs font-semibold text-rose-600 hover:underline">Elimina</button>
         `;
         div.querySelector('button').addEventListener('click', () => {
@@ -1013,7 +1339,6 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.scale(planZoom, planZoom);
 
-      // Griglia
       ctx.strokeStyle = '#e2e8f0';
       ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width / planZoom; x += 25) {
@@ -1148,6 +1473,7 @@
           shapes.push(newShape);
           saveState();
           redrawPlan();
+          updateHomeStats();
         } catch (err) {
           console.warn('Errore pointerdown 2D:', err);
         }
@@ -1182,6 +1508,7 @@
           current2D = null;
           saveState();
           redrawPlan();
+          updateHomeStats();
           if (isPlan3DActive) rebuildPlan3DScene();
         });
       }
@@ -1240,6 +1567,15 @@
         spherical3D.radius = Math.max(4, Math.min(35, spherical3D.radius + e.deltaY * 0.01));
       }, { passive: false });
 
+      window.addEventListener('resize', () => {
+        if (!renderer3D || !camera3D || !container) return;
+        const cw = container.clientWidth || 800;
+        const ch = container.clientHeight || 500;
+        camera3D.aspect = cw / ch;
+        camera3D.updateProjectionMatrix();
+        renderer3D.setSize(cw, ch);
+      });
+
       const animate = () => {
         animFrame3D = requestAnimationFrame(animate);
         camera3D.position.set(
@@ -1282,6 +1618,7 @@
       shapes.push(shape);
       saveState();
       redrawPlan();
+      updateHomeStats();
       rebuildPlan3DScene();
     }
 
@@ -1302,7 +1639,6 @@
 
           if (s.type === 'room') {
             const w = Math.max(0.5, Math.abs((s.w || 120) / 45));
-            const d = Math.max(0.5, Math.abs((s.h || 120) / 45));
             const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 2.2, 0.15), mat);
             wall.position.set(x3 + w / 2, 1.1, z3);
             wall.userData = { dynamic: true };
@@ -1321,6 +1657,92 @@
     }
 
     function bindAll() {
+      // Header Sync / Backup / Auth
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJsonBackup);
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (file) importJsonBackup(file);
+        e.target.value = '';
+      });
+
+      const authModal = document.getElementById('authModal');
+      const authErrorMsg = document.getElementById('authErrorMsg');
+      const showAuthError = (msg) => {
+        if (!authErrorMsg) return;
+        authErrorMsg.textContent = msg;
+        authErrorMsg.classList.remove('hidden');
+      };
+      const clearAuthError = () => {
+        if (!authErrorMsg) return;
+        authErrorMsg.textContent = '';
+        authErrorMsg.classList.add('hidden');
+      };
+
+      document.getElementById('authActionBtn').addEventListener('click', () => {
+        clearAuthError();
+        authModal.classList.remove('hidden');
+      });
+      document.getElementById('closeAuthModalBtn').addEventListener('click', () => authModal.classList.add('hidden'));
+      authModal.addEventListener('click', e => {
+        if (e.target === authModal) authModal.classList.add('hidden');
+      });
+
+      document.getElementById('emailLoginBtn').addEventListener('click', async () => {
+        clearAuthError();
+        if (!auth) return showAuthError('Servizio Cloud non disponibile in questo ambiente.');
+        const email = document.getElementById('authEmailInput').value.trim();
+        const pass = document.getElementById('authPasswordInput').value;
+        if (!email || !pass) return showAuthError('Inserisci email e password.');
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+          authModal.classList.add('hidden');
+          showToast('Accesso Cloud effettuato');
+        } catch (err) {
+          showAuthError(err.message || 'Credenziali non valide.');
+        }
+      });
+
+      document.getElementById('emailSignupBtn').addEventListener('click', async () => {
+        clearAuthError();
+        if (!auth) return showAuthError('Servizio Cloud non disponibile in questo ambiente.');
+        const email = document.getElementById('authEmailInput').value.trim();
+        const pass = document.getElementById('authPasswordInput').value;
+        if (!email || pass.length < 6) return showAuthError('Inserisci email valida e password di almeno 6 caratteri.');
+        try {
+          await createUserWithEmailAndPassword(auth, email, pass);
+          await pushStateToCloud(true);
+          authModal.classList.add('hidden');
+          showToast('Account creato e sincronizzato');
+        } catch (err) {
+          showAuthError(err.message || 'Impossibile completare la registrazione.');
+        }
+      });
+
+      document.getElementById('anonLoginBtn').addEventListener('click', async () => {
+        clearAuthError();
+        if (!auth) return showAuthError('Servizio Cloud non disponibile in questo ambiente.');
+        try {
+          await signInAnonymously(auth);
+          authModal.classList.add('hidden');
+          showToast('Sessione Cloud avviata');
+        } catch (err) {
+          showAuthError(err.message || 'Errore accesso rapido.');
+        }
+      });
+
+      document.getElementById('forcePushSyncBtn').addEventListener('click', async () => {
+        await pushStateToCloud(true);
+        showToast('Stato salvato nel Cloud');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        if (!auth) return;
+        await signOut(auth);
+        authModal.classList.add('hidden');
+        showToast('Disconnesso dal Cloud');
+      });
+
+      // Navigazione
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => showSection(btn.dataset.section));
       });
@@ -1328,9 +1750,10 @@
         btn.addEventListener('click', () => showSection(btn.dataset.jump));
       });
 
+      // Preventivo
       document.getElementById('quoteClient').addEventListener('input', e => { state.client = e.target.value; saveState(); });
       document.getElementById('quoteAddress').addEventListener('input', e => { state.address = e.target.value; saveState(); });
-      document.getElementById('quoteVat').addEventListener('input', e => { state.vat = Number(e.target.value) || 0; saveState(); renderQuote(); });
+      document.getElementById('quoteVat').addEventListener('input', e => { state.vat = Number(e.target.value) || 0; saveState(); updateQuoteTotalsOnly(); });
 
       const profileMap = [
         ['clientType', 'type'],
@@ -1365,6 +1788,7 @@
         state.quoteRows = []; saveState(); renderQuote();
       });
 
+      // Listino
       document.getElementById('addCatalogBtn').addEventListener('click', () => {
         const name = document.getElementById('catName').value.trim();
         const price = Number(document.getElementById('catPrice').value) || 0;
@@ -1375,6 +1799,7 @@
         saveState(); renderCatalog();
       });
 
+      // Pianta 2D/3D
       document.getElementById('domainClimaBtn').addEventListener('click', () => {
         state.planDomain = 'clima'; setPlanTool('room'); updatePlanDomainUI(); redrawPlan(); if (isPlan3DActive) rebuildPlan3DScene();
       });
@@ -1399,6 +1824,7 @@
         state.planShapesByDomain[state.planDomain] = [];
         saveState();
         redrawPlan();
+        updateHomeStats();
         if (isPlan3DActive) rebuildPlan3DScene();
         showToast('Pianta svuotata');
       });
@@ -1421,6 +1847,7 @@
         planColor = e.target.value;
       });
 
+      // Manuali
       document.getElementById('addManualBtn').addEventListener('click', () => {
         const brand = document.getElementById('manualBrandInput').value.trim();
         const model = document.getElementById('manualModelInput').value.trim();
@@ -1457,6 +1884,7 @@
       });
       document.getElementById('manualModelFilter').addEventListener('change', renderManuals);
 
+      // BTU
       ['btuArea', 'btuHeight', 'btuPeople', 'btuExposure', 'btuInsulation', 'btuAppliances'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1478,6 +1906,7 @@
         showToast(`Aggiunto Split ${res.recommended.toLocaleString('it-IT')} BTU al preventivo`);
       });
 
+      // Attrezzatura
       document.getElementById('addToolBtn').addEventListener('click', () => {
         const name = document.getElementById('toolName').value.trim();
         if (!name) return;
@@ -1486,6 +1915,7 @@
         saveState(); renderTools();
       });
 
+      // Rapporto
       document.getElementById('saveReportBtn').addEventListener('click', () => {
         state.report = {
           client: document.getElementById('repClient').value,
@@ -1496,6 +1926,7 @@
         saveState(); showToast('Rapporto salvato');
       });
 
+      // Agenda
       document.getElementById('addAgendaBtn').addEventListener('click', () => {
         const date = document.getElementById('agendaDate').value;
         const time = document.getElementById('agendaTime').value;
@@ -1506,6 +1937,7 @@
         saveState(); renderAgenda();
       });
 
+      // Note
       document.getElementById('saveNotesBtn').addEventListener('click', () => {
         state.notes = document.getElementById('generalNotes').value;
         saveState(); showToast('Note salvate');
@@ -1515,23 +1947,10 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      document.getElementById('repClient').value = state.report.client || '';
-      document.getElementById('repTech').value = state.report.tech || '';
-      document.getElementById('repSerial').value = state.report.serial || '';
-      document.getElementById('repNotes').value = state.report.notes || '';
-      document.getElementById('generalNotes').value = state.notes || '';
-
-      renderQuote();
-      renderCatalog();
-      renderManuals();
-      computeBtu();
-      renderTools();
-      renderAgenda();
-      updatePlanDomainUI();
-      updateHomeStats();
-      redrawPlan();
+      loadLocalCache();
+      syncAllUI();
       bindAll();
+      initFirebase();
     });
   </script>
 </body>
