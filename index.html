@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clima Pro - Gestionale Impianti</title>
+  <meta name="theme-color" content="#004b8d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ClimaPro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwaManifestLink" rel="manifest" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
+  <title>ClimaPro - Gestionale Impianti</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,20 +26,21 @@
   <header class="sticky top-0 z-40 bg-[#004b8d] text-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Logo App (Solo Titolare) -->
         <button id="appLogoBtn" type="button" title="Modifica Icona App (Solo Titolare)" class="relative w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center font-extrabold text-sm overflow-hidden shrink-0 transition">
-          <img id="appLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
-          <span id="appLogoText">CP</span>
+          <img id="appLogoImg" src="" alt="ClimaPro Logo" class="w-full h-full object-cover" />
+          <span id="appLogoText" class="hidden">CP</span>
         </button>
         <div class="truncate">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Clima Pro</h1>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">ClimaPro</h1>
           <p class="text-[11px] text-sky-100 truncate">Gestionale Tecnico, Magazzino &amp; Personale</p>
         </div>
       </div>
 
       <!-- Azioni Header -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Campanella Notifiche -->
+        <button id="installAppBtn" type="button" title="Installa App" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold transition shrink-0">
+          📲 Installa
+        </button>
         <div class="relative">
           <button id="notifBellBtn" type="button" title="Notifiche" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -40,8 +48,6 @@
             </svg>
             <span id="notifDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#004b8d]"></span>
           </button>
-
-          <!-- Pannello Notifiche -->
           <div id="notifPanel" class="hidden absolute right-0 mt-2 w-80 max-w-[90vw] bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50">
             <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
               <div class="font-bold text-sm">Notifiche <span id="notifUnreadCount" class="ml-1 text-xs font-semibold text-rose-600"></span></div>
@@ -79,13 +85,13 @@
   <!-- Main Content -->
   <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
 
-    <!-- HOME DASHBOARD -->
+    <!-- HOME -->
     <section id="tab-home" class="tab-panel space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-[#004b8d] border border-sky-200">Dashboard Operativa</span>
           <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Bentornato in Clima Pro</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Controlla interventi, preventivi, scorte di magazzino e cartellini del personale da un unico punto.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Controlla interventi, preventivi, scorte di magazzino e cartellini del personale.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button data-jump="preventivi" type="button" class="home-jump-btn px-4 py-2.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-xs font-semibold transition">+ Nuovo Preventivo</button>
@@ -93,31 +99,25 @@
         </div>
       </div>
 
-      <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
           <div class="text-xs font-semibold text-slate-500">Appuntamenti</div>
           <div id="homeKpiAgenda" class="text-2xl font-extrabold text-[#004b8d] mt-1">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Interventi in agenda</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
           <div class="text-xs font-semibold text-slate-500">Preventivi</div>
           <div id="homeKpiQuotes" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Salvati in archivio</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
           <div class="text-xs font-semibold text-slate-500">Scorta Bassa (&lt; 5)</div>
           <div id="homeKpiLowStock" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Articoli da riordinare</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
           <div class="text-xs font-semibold text-slate-500">Personale</div>
           <div id="homeKpiUsers" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Account attivi</div>
         </div>
       </div>
 
-      <!-- Anteprime Rapide -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
           <div class="flex items-center justify-between">
@@ -126,7 +126,6 @@
           </div>
           <div id="homeUpcomingAgenda" class="divide-y divide-slate-100 text-xs text-slate-600"></div>
         </div>
-
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900">📦 Avvisi Disponibilità Magazzino</h3>
@@ -135,28 +134,12 @@
           <div id="homeLowStockList" class="divide-y divide-slate-100 text-xs text-slate-600"></div>
         </div>
       </div>
-
-      <!-- Collegamenti Rapidi -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
-        <h3 class="text-sm font-extrabold text-slate-900">Accesso Rapido</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
-          <button data-jump="btu" type="button" class="home-jump-btn p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-bold text-slate-800 transition">🌡 Calcolo BTU</button>
-          <button data-jump="piantine" type="button" class="home-jump-btn p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-bold text-slate-800 transition">🗺 Piantine &amp; 3D</button>
-          <button data-jump="rapporto" type="button" class="home-jump-btn p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-bold text-slate-800 transition">📷 Rapporto</button>
-          <button data-jump="warehouse" type="button" class="home-jump-btn p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-bold text-slate-800 transition">📦 Magazzino</button>
-          <button data-jump="users" type="button" class="home-jump-btn p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-bold text-slate-800 transition">👥 Utenti</button>
-          <button data-jump="account" type="button" class="home-jump-btn p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-bold text-slate-800 transition">🪪 Cartellino</button>
-        </div>
-      </div>
     </section>
 
-    <!-- SEZIONE 1: CALCOLO BTU -->
+    <!-- 1. BTU -->
     <section id="tab-btu" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">1. Calcolo BTU / Potenza Termica</h2>
-          <p class="text-xs text-slate-500">Dimensiona rapidamente il climatizzatore in base ai metri quadri e all'esposizione.</p>
-        </div>
+        <h2 class="text-lg font-extrabold text-slate-900">1. Calcolo BTU / Potenza Termica</h2>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Superficie (m²)</label>
@@ -178,7 +161,7 @@
             <button id="calcBtuBtn" type="button" class="w-full px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">Calcola BTU</button>
           </div>
         </div>
-        <div id="btuResult" class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center">
           <div class="text-xs font-semibold text-sky-700 uppercase">Potenza consigliata</div>
           <div id="btuValueText" class="text-2xl font-extrabold text-[#004b8d] mt-1">9.000 BTU</div>
           <div id="btuKwText" class="text-xs text-slate-600 mt-0.5">Circa 2.6 kW frigoriferi</div>
@@ -186,580 +169,431 @@
       </div>
     </section>
 
-    <!-- SEZIONE 2: PREVENTIVI -->
+    <!-- 2. PREVENTIVI -->
     <section id="tab-preventivi" class="tab-panel hidden space-y-5">
-      <!-- Creazione Preventivo -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">2. Creazione Preventivi</h2>
-            <p class="text-xs text-slate-500">Compila i dati del cliente, aggiungi le righe (anche dal Listino) e calcola automaticamente il totale.</p>
-          </div>
-          <button id="clearQuoteBuilderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 w-fit transition">↺ Nuovo / Svuota</button>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">2. Creazione Preventivi</h2>
+          <button id="clearQuoteBuilderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">↺ Nuovo</button>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Codice Preventivo</label>
-            <input id="quoteCode" type="text" placeholder="PREV-2026-02" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Cliente</label>
-            <input id="quoteClient" type="text" placeholder="Nome / Azienda" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">IVA (%)</label>
-            <select id="quoteVatRate" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="22" selected>22% (Ordinaria)</option>
-              <option value="10">10% (Agevolata / Impianti)</option>
-              <option value="4">4%</option>
-              <option value="0">0% (Esente)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Validità / Data</label>
-            <input id="quoteDate" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
+          <input id="quoteCode" type="text" placeholder="Codice (es. PREV-01)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="quoteClient" type="text" placeholder="Cliente" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <select id="quoteVatRate" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="22" selected>IVA 22%</option>
+            <option value="10">IVA 10%</option>
+            <option value="4">IVA 4%</option>
+            <option value="0">Esente 0%</option>
+          </select>
+          <input id="quoteDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
-
-        <!-- Importa da Listino + Aggiungi Riga -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wide text-slate-600">Voci del Preventivo</span>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="quoteCatalogSelect" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
-                <option value="">-- Importa voce dal Listino --</option>
-              </select>
-              <button id="importCatalogItemBtn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-800 transition">+ Da Listino</button>
-              <button id="addQuoteItemRowBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">+ Riga Manuale</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase text-slate-600">Voci</span>
+            <div class="flex flex-wrap gap-2">
+              <select id="quoteCatalogSelect" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs"></select>
+              <button id="importCatalogItemBtn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800">+ Da Listino</button>
+              <button id="addQuoteItemRowBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">+ Riga</button>
             </div>
           </div>
-
           <div id="quoteItemsContainer" class="space-y-2"></div>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
           <div class="lg:col-span-7">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Note / Condizioni di fornitura</label>
-            <textarea id="quoteNotes" rows="2" placeholder="Es. Posa in opera inclusa, collaudo e rilascio libretto impianto..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            <textarea id="quoteNotes" rows="2" placeholder="Note / condizioni..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
           </div>
-          <div class="lg:col-span-5 bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-1.5 text-sm">
-            <div class="flex justify-between text-slate-600">
-              <span>Imponibile</span>
-              <span id="quoteSubtotalText" class="font-bold">€ 0,00</span>
-            </div>
-            <div class="flex justify-between text-slate-600">
-              <span>IVA</span>
-              <span id="quoteVatText" class="font-bold">€ 0,00</span>
-            </div>
-            <div class="flex justify-between text-base font-extrabold text-[#004b8d] pt-1 border-t border-sky-200">
-              <span>Totale Preventivo</span>
-              <span id="quoteTotalText">€ 0,00</span>
-            </div>
+          <div class="lg:col-span-5 bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-1 text-sm">
+            <div class="flex justify-between"><span>Imponibile</span><span id="quoteSubtotalText" class="font-bold">€ 0,00</span></div>
+            <div class="flex justify-between"><span>IVA</span><span id="quoteVatText" class="font-bold">€ 0,00</span></div>
+            <div class="flex justify-between font-extrabold text-[#004b8d] pt-1 border-t border-sky-200"><span>Totale</span><span id="quoteTotalText">€ 0,00</span></div>
           </div>
         </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-2">
-          <button id="printQuoteBuilderBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">🖨 Stampa Bozza</button>
-          <button id="addQuoteBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">💾 Salva nello Storico</button>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button id="printQuoteBuilderBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">🖨 Stampa</button>
+          <button id="addQuoteBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">💾 Salva</button>
         </div>
       </div>
 
-      <!-- Impaginazione / Anteprima A4 Preventivo -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900">Impaginazione Preventivo (Anteprima A4)</h3>
-            <p class="text-xs text-slate-500">Si aggiorna in tempo reale mentre compili il preventivo o carichi una voce dallo storico.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="quoteLayoutStyle" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
-              <option value="classic">Stile Classico</option>
-              <option value="modern">Stile Moderno</option>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">Impaginazione A4 &amp; Firma Cliente</h3>
+          <div class="flex gap-2">
+            <select id="quoteLayoutStyle" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold">
+              <option value="classic">Classico</option>
+              <option value="modern">Moderno</option>
             </select>
-            <button id="printQuoteSheetBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-xs font-semibold transition">🖨 Stampa Foglio</button>
+            <button id="printQuoteSheetBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">🖨 Stampa Foglio</button>
           </div>
         </div>
-
-        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 sm:p-6 overflow-x-auto">
-          <div id="quotePreviewSheet" class="mx-auto bg-white text-slate-900 rounded-xl shadow-md border border-slate-200 p-6 sm:p-8 max-w-3xl space-y-6"></div>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 overflow-x-auto">
+          <div id="quotePreviewSheet" class="mx-auto bg-white rounded-xl shadow border border-slate-200 p-6 max-w-3xl space-y-5"></div>
         </div>
-
-        <!-- Firma del Cliente -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h4 class="text-sm font-extrabold text-slate-900">✍️ Firma del Cliente</h4>
-              <p class="text-xs text-slate-500">Fai firmare il cliente con mouse, dito o pennino: verrà salvata col preventivo.</p>
-            </div>
-            <button id="clearQuoteSigBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 text-xs font-semibold text-rose-700 w-fit transition">🗑 Pulisci Firma</button>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-800">✍️ Firma del Cliente</span>
+            <button id="clearQuoteSigBtn" type="button" class="px-3 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-rose-700">Pulisci</button>
           </div>
-          <div class="relative w-full h-36 bg-white border-2 border-dashed border-slate-300 rounded-xl overflow-hidden touch-none">
+          <div class="w-full h-32 bg-white border-2 border-dashed border-slate-300 rounded-xl overflow-hidden touch-none">
             <canvas id="quoteSignatureCanvas" class="w-full h-full block cursor-crosshair"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- Storico Preventivi -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900">Storico Preventivi</h3>
-            <p class="text-xs text-slate-500">Riapri un preventivo per modificarlo, stamparlo o eliminarlo.</p>
-          </div>
-          <input id="quoteSearchInput" type="text" placeholder="Cerca cliente o codice..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-slate-50 w-full sm:w-60" />
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">Storico Preventivi</h3>
+          <input id="quoteSearchInput" type="text" placeholder="Cerca..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-slate-50" />
         </div>
         <div id="quotesList" class="divide-y divide-slate-100"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 3: LISTINO PREZZI -->
+    <!-- 3. LISTINO -->
     <section id="tab-listino" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">3. Listino Prezzi</h2>
-          <p class="text-xs text-slate-500">Voci di catalogo e prezzi di riferimento per installazioni e ricambi.</p>
-        </div>
+        <h2 class="text-lg font-extrabold text-slate-900">3. Listino Prezzi</h2>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <input id="catName" type="text" placeholder="Descrizione voce" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <input id="catPrice" type="number" step="0.01" placeholder="Prezzo (€)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button id="addCatBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">+ Aggiungi Voce</button>
+          <button id="addCatBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">+ Aggiungi</button>
         </div>
         <div id="catalogList" class="divide-y divide-slate-100"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 4: PIANTINE -->
+    <!-- 4. PIANTINE -->
     <section id="tab-piantine" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">4. Piantine (Clima &amp; Idraulica)</h2>
-            <p class="text-xs text-slate-500">Crea la mappa disegnando muri, stanze e posizionando simboli, oppure carica una planimetria.</p>
-          </div>
-          <select id="planTypeSelect" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white w-fit">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">4. Piantine, 3D &amp; Colori</h2>
+          <select id="planTypeSelect" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
             <option value="Clima">Clima</option>
             <option value="Idraulica">Idraulica</option>
           </select>
         </div>
-
-        <!-- Strumenti Editor Mappa -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-3">
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-tool="pen" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#004b8d] text-white transition">✏️ Mano libera</button>
-            <button type="button" data-tool="line" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">📏 Muro / Linea</button>
-            <button type="button" data-tool="rect" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">⬜ Stanza</button>
-            <button type="button" data-tool="split" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">❄️ Split</button>
-            <button type="button" data-tool="unit" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">🌀 Unità Est.</button>
-            <button type="button" data-tool="pipe" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">💧 Punto Acqua</button>
-            <input id="planColorInput" type="color" value="#0f172a" title="Colore tratto" class="w-8 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
-            <input id="planLabelInput" type="text" placeholder="Etichetta (opz.)" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs bg-white w-32" />
-            <button id="planUndoBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">↩ Annulla</button>
-            <button id="planClearBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 transition">🗑 Pulisci</button>
+            <button type="button" data-tool="pen" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#004b8d] text-white">✏️ Mano libera</button>
+            <button type="button" data-tool="line" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300">📏 Muro</button>
+            <button type="button" data-tool="rect" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300">⬜ Stanza</button>
+            <button type="button" data-tool="split" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300">❄️ Split</button>
+            <button type="button" data-tool="unit" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300">🌀 Unità</button>
+            <button type="button" data-tool="pipe" class="plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300">💧 Acqua</button>
+            <input id="planColorInput" type="color" value="#0f172a" class="w-8 h-8 rounded-lg border border-slate-300 p-0.5 bg-white" />
+            <input id="planLabelInput" type="text" placeholder="Etichetta" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs bg-white w-28" />
+            <button id="planUndoBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300">↩ Annulla</button>
+            <button id="planClearBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700">🗑 Pulisci</button>
           </div>
-
-          <!-- Canvas Interattivo Mappa -->
-          <div class="relative w-full h-72 sm:h-80 bg-white border-2 border-dashed border-slate-300 rounded-xl overflow-hidden touch-none">
+          <div class="w-full h-72 bg-white border-2 border-dashed border-slate-300 rounded-xl overflow-hidden touch-none">
             <canvas id="planCanvas" class="w-full h-full block cursor-crosshair"></canvas>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="planSaveCanvasBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">💾 Salva Mappa in Archivio</button>
-            <label for="planFileInput" class="cursor-pointer px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-xs font-semibold transition">🗺 Carica Immagine Piantina</label>
+          <div class="flex flex-wrap gap-2">
+            <button id="planSaveCanvasBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">💾 Salva Mappa</button>
+            <label for="planFileInput" class="cursor-pointer px-4 py-2 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">🗺 Carica Immagine</label>
             <input id="planFileInput" type="file" accept="image/*" class="hidden" />
           </div>
         </div>
-
-        <!-- Anteprima 3D & Scelta Colori integrati nelle Piantine -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900">🧊 Vista 3D Stanza &amp; 🎨 Scelta Colori</h3>
-              <p class="text-xs text-slate-500">Ruota il modello 3D con mouse o dito e personalizza i colori di pareti, pavimento, split, tubi e tema.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="lg:col-span-8 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-800">🧊 Vista 3D Stanza</span>
+              <button id="reset3dCamBtn" type="button" class="px-3 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold">↺ Reset</button>
             </div>
-            <button id="reset3dCamBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 w-fit transition">↺ Reset Camera</button>
+            <div id="scene3dContainer" class="w-full h-72 rounded-xl overflow-hidden bg-slate-900 border border-slate-200"></div>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-8">
-              <div id="scene3dContainer" class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-inner cursor-grab active:cursor-grabbing"></div>
-            </div>
-            <div class="lg:col-span-4 space-y-3 bg-white border border-slate-200 rounded-2xl p-4">
-              <div class="flex items-center justify-between gap-2">
-                <label for="color3dWall" class="text-xs font-semibold text-slate-700">Colore Pareti</label>
-                <input id="color3dWall" type="color" value="#e2e8f0" class="w-10 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <label for="color3dFloor" class="text-xs font-semibold text-slate-700">Colore Pavimento</label>
-                <input id="color3dFloor" type="color" value="#cbd5e1" class="w-10 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <label for="color3dSplit" class="text-xs font-semibold text-slate-700">Colore Split / Unità</label>
-                <input id="color3dSplit" type="color" value="#f8fafc" class="w-10 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <label for="color3dPipe" class="text-xs font-semibold text-slate-700">Colore Tubazioni</label>
-                <input id="color3dPipe" type="color" value="#0284c7" class="w-10 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
-              </div>
-              <hr class="border-slate-200" />
-              <div class="flex items-center justify-between gap-2">
-                <label for="appThemeColorInput" class="text-xs font-semibold text-slate-700">Colore Tema App</label>
-                <input id="appThemeColorInput" type="color" value="#004b8d" class="w-10 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
-              </div>
-              <button id="saveColorsBtn" type="button" class="w-full px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-xs font-semibold transition">💾 Salva Colori</button>
-            </div>
+          <div class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between"><label class="text-xs font-semibold">Pareti</label><input id="color3dWall" type="color" value="#e2e8f0" class="w-10 h-8" /></div>
+            <div class="flex items-center justify-between"><label class="text-xs font-semibold">Pavimento</label><input id="color3dFloor" type="color" value="#cbd5e1" class="w-10 h-8" /></div>
+            <div class="flex items-center justify-between"><label class="text-xs font-semibold">Split</label><input id="color3dSplit" type="color" value="#f8fafc" class="w-10 h-8" /></div>
+            <div class="flex items-center justify-between"><label class="text-xs font-semibold">Tubazioni</label><input id="color3dPipe" type="color" value="#0284c7" class="w-10 h-8" /></div>
+            <div class="flex items-center justify-between pt-2 border-t"><label class="text-xs font-semibold">Tema App</label><input id="appThemeColorInput" type="color" value="#004b8d" class="w-10 h-8" /></div>
+            <button id="saveColorsBtn" type="button" class="w-full px-4 py-2 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">💾 Salva Colori</button>
           </div>
         </div>
-
         <div id="plansGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 5: MANUALI -->
+    <!-- 5. MANUALI -->
     <section id="tab-manuali" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">5. Manuali Tecnici</h2>
-          <p class="text-xs text-slate-500">Link rapidi a schede tecniche e manuali installazione.</p>
-        </div>
+        <h2 class="text-lg font-extrabold text-slate-900">5. Manuali Tecnici</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="manTitle" type="text" placeholder="Titolo manuale" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="manTitle" type="text" placeholder="Titolo" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <input id="manUrl" type="url" placeholder="https://..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button id="addManBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">+ Aggiungi Manuale</button>
+          <button id="addManBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">+ Aggiungi</button>
         </div>
         <div id="manualsList" class="divide-y divide-slate-100"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 6: ATTREZZI -->
+    <!-- 6. ATTREZZI -->
     <section id="tab-attrezzi" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">6. Lista Attrezzi</h2>
-          <p class="text-xs text-slate-500">Checklist attrezzatura da portare sul furgone o in cantiere.</p>
-        </div>
+        <h2 class="text-lg font-extrabold text-slate-900">6. Lista Attrezzi</h2>
         <div class="flex gap-2">
-          <input id="toolNameInput" type="text" placeholder="Nuovo attrezzo (es. Pompa vuoto)" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button id="addToolBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">+ Aggiungi</button>
+          <input id="toolNameInput" type="text" placeholder="Nuovo attrezzo" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <button id="addToolBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">+ Aggiungi</button>
         </div>
         <div id="toolsList" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 9: BACKUP / SYNC JSON -->
-    <section id="tab-sync" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">9. Sync &amp; Backup Dati (JSON)</h2>
-          <p class="text-xs text-slate-500">Esporta tutti i dati dell'app in un file JSON o ripristina un backup precedente.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">⬇ Esporta Backup JSON</button>
-          <label for="importJsonInput" class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">⬆ Importa Backup JSON</label>
-          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
-        </div>
-      </div>
-    </section>
-
-    <!-- SEZIONE 8: AGENDA -->
-    <section id="tab-agenda" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Agenda Interventi</h2>
-            <p class="text-xs text-slate-500">Assegna lavori ai tecnici e allega preventivo, piantina e attrezzi.</p>
-          </div>
-          <select id="agendaTechFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"></select>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input id="agendaTitle" type="text" placeholder="Titolo / Cliente" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <input id="agendaDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <select id="agendaTechSelect" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"></select>
-          <input id="agendaQuote" type="text" placeholder="Rif. Preventivo (es. PREV-01)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <select id="agendaPlan" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="">Nessuna piantina</option>
-            <option value="Clima">Piantina Clima</option>
-            <option value="Idraulica">Piantina Idraulica</option>
-            <option value="Clima + Idraulica">Clima + Idraulica</option>
-          </select>
-          <input id="agendaTools" type="text" placeholder="Lista attrezzi / materiale" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-        <button id="addAgendaBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">+ Aggiungi Appuntamento</button>
-      </div>
-
-      <div id="agendaList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- SEZIONE 7: RAPPORTO -->
+    <!-- 7. RAPPORTO -->
     <section id="tab-rapporto" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Rapporto Intervento &amp; Foto</h2>
-          <p class="text-xs text-slate-500">Allega più foto dell'impianto direttamente da file o da URL.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <label for="reportPhotoFileInput" class="cursor-pointer px-4 py-2.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-xs font-semibold transition">📷 Aggiungi Foto</label>
+        <h2 class="text-lg font-extrabold text-slate-900">7. Rapporto Intervento &amp; Foto</h2>
+        <div class="flex flex-wrap gap-2">
+          <label for="reportPhotoFileInput" class="cursor-pointer px-4 py-2.5 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">📷 Aggiungi Foto</label>
           <input id="reportPhotoFileInput" type="file" accept="image/*" multiple class="hidden" />
-          <input id="reportPhotoUrlInput" type="url" placeholder="Oppure incolla URL foto..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button id="addReportPhotoUrlBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Aggiungi URL</button>
+          <input id="reportPhotoUrlInput" type="url" placeholder="Oppure URL foto..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <button id="addReportPhotoUrlBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">Aggiungi URL</button>
         </div>
         <div id="reportPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 10: UTENTI & PERMESSI -->
+    <!-- 8. AGENDA -->
+    <section id="tab-agenda" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-lg font-extrabold text-slate-900">8. Agenda Interventi</h2>
+          <select id="agendaTechFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold"></select>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="agendaTitle" type="text" placeholder="Titolo / Cliente" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="agendaDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <select id="agendaTechSelect" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"></select>
+          <input id="agendaQuote" type="text" placeholder="Rif. Preventivo" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <select id="agendaPlan" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="">Nessuna piantina</option>
+            <option value="Clima">Clima</option>
+            <option value="Idraulica">Idraulica</option>
+          </select>
+          <input id="agendaTools" type="text" placeholder="Attrezzi" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <button id="addAgendaBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">+ Aggiungi</button>
+      </div>
+      <div id="agendaList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 9. BACKUP -->
+    <section id="tab-sync" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">9. Backup Dati (JSON)</h2>
+        <div class="flex flex-wrap gap-3">
+          <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">⬇ Esporta JSON</button>
+          <label for="importJsonInput" class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">⬆ Importa JSON</label>
+          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. UTENTI -->
     <section id="tab-users" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Gestione Account &amp; Permessi</h2>
-          <p class="text-xs text-slate-500">Livelli disponibili: <strong>Titolare</strong>, <strong>Tecnico</strong>, <strong>Segreteria</strong>.</p>
-        </div>
+        <h2 class="text-lg font-extrabold text-slate-900">10. Gestione Utenti</h2>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <input id="newUserName" type="text" placeholder="Nome e Cognome" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="newUserName" type="text" placeholder="Nome" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <input id="newUserEmail" type="email" placeholder="Email" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <select id="newUserRole" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
             <option value="Tecnico">Tecnico</option>
             <option value="Segreteria">Segreteria</option>
             <option value="Titolare">Titolare</option>
           </select>
-          <button id="addUserBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">+ Aggiungi Utente</button>
+          <button id="addUserBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">+ Aggiungi</button>
         </div>
         <div id="usersList" class="divide-y divide-slate-100"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 11: MAGAZZINO -->
+    <!-- 11. MAGAZZINO -->
     <section id="tab-warehouse" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Magazzino &amp; Lettore Codici</h2>
-            <p class="text-xs text-slate-500">Sotto i 5 pezzi viene inviato automaticamente un <strong>Avviso disponibilità magazzino</strong>.</p>
-          </div>
-          <div class="flex gap-2">
-            <button id="openScannerBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">📷 Apri Lettore</button>
-          </div>
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-lg font-extrabold text-slate-900">11. Magazzino &amp; QR</h2>
+          <button id="openScannerBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">📷 Lettore</button>
         </div>
-
-        <!-- Aggiungi Articolo -->
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-          <input id="whCodeInput" type="text" placeholder="Codice (es. TUBO-14)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <input id="whNameInput" type="text" placeholder="Nome articolo" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="whCodeInput" type="text" placeholder="Codice" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="whNameInput" type="text" placeholder="Articolo" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <input id="whQtyInput" type="number" min="0" value="1" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <button id="addWhItemBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-sm font-semibold transition">+ Aggiungi</button>
+          <button id="addWhItemBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">+ Aggiungi</button>
         </div>
-
-        <!-- Ricerca -->
         <div class="flex flex-wrap gap-2">
-          <input id="whSearchInput" type="text" placeholder="🔎 Cerca per nome o codice..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+          <input id="whSearchInput" type="text" placeholder="🔎 Cerca..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
           <select id="whStockFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
-            <option value="all">Tutti gli stati</option>
+            <option value="all">Tutti</option>
             <option value="low">Scorta bassa (&lt; 5)</option>
-            <option value="ok">Disponibili (≥ 5)</option>
+            <option value="ok">OK (≥ 5)</option>
           </select>
         </div>
-
         <div id="warehouseList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
-    <!-- SEZIONE 12: ACCOUNT & CARTELLINO UNICO -->
+    <!-- 12. ACCOUNT & CARTELLINO -->
     <section id="tab-account" class="tab-panel hidden">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 space-y-4">
           <div class="flex items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-extrabold text-slate-900">Account Personale</h2>
-              <p class="text-xs text-slate-500">Seleziona un collaboratore per modificare i dati del suo tesserino.</p>
-            </div>
-            <select id="accountSelect" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"></select>
+            <h2 class="text-lg font-extrabold text-slate-900">12. Account Personale</h2>
+            <select id="accountSelect" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold"></select>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Nome e Cognome</label>
-              <input id="accName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Ruolo</label>
-              <input id="accRole" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Telefono</label>
-              <input id="accPhone" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
-              <input id="accEmail" type="email" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Matricola</label>
-              <input id="accCode" type="text" placeholder="TEC-001" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Patentino F-GAS</label>
-              <input id="accFgas" type="text" placeholder="FGAS-12345" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            </div>
+            <input id="accName" type="text" placeholder="Nome" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="accRole" type="text" placeholder="Ruolo" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="accPhone" type="text" placeholder="Telefono" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="accEmail" type="email" placeholder="Email" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="accCode" type="text" placeholder="Matricola" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="accFgas" type="text" placeholder="F-GAS" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
-
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <label for="accPhotoFileInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-800 transition">📷 Carica Foto Profilo</label>
+          <div class="flex flex-wrap gap-2">
+            <label for="accPhotoFileInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800">📷 Foto Profilo</label>
             <input id="accPhotoFileInput" type="file" accept="image/*" class="hidden" />
-            <button id="saveAccountBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-white text-xs font-semibold transition">Salva Dati</button>
+            <button id="saveAccountBtn" type="button" class="px-4 py-2 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">Salva Dati</button>
           </div>
         </div>
-
-        <!-- Anteprima Cartellino Unico Aziendale -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-100/80 border border-dashed border-slate-300 rounded-2xl p-5 space-y-3">
+        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-100 border border-dashed border-slate-300 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between w-full max-w-[300px]">
-            <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Cartellino Unico Aziendale</div>
-            <button id="openBadgeDesignOwnerBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-[11px] font-semibold text-slate-700 transition">🔒 Design (Solo Titolare)</button>
+            <span class="text-xs font-bold uppercase text-slate-500">Cartellino Unico</span>
+            <button id="openBadgeDesignOwnerBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-semibold">🔒 Design</button>
           </div>
-          <div id="techBadgeCard" class="relative w-full max-w-[300px] rounded-2xl overflow-hidden bg-white shadow-xl border border-slate-200">
-            <img id="badgeBgDesignImg" src="" alt="Design Cartellino" class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 z-0" />
-            <div id="badgeHeaderBg" class="relative z-10 px-4 py-3 text-white flex items-center justify-between" style="background-color: #004b8d;">
-              <span id="badgeCompanyLabel" class="font-extrabold text-sm tracking-tight">Clima Pro Impianti</span>
+          <div class="relative w-full max-w-[300px] rounded-2xl overflow-hidden bg-white shadow-xl border border-slate-200">
+            <img id="badgeBgDesignImg" src="" alt="Sfondo" class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 z-0" />
+            <div id="badgeHeaderBg" class="relative z-10 px-4 py-3 text-white flex items-center justify-between" style="background-color:#004b8d;">
+              <span class="font-extrabold text-sm">Clima Pro</span>
               <span id="badgeRoleLabel" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/20">Tecnico</span>
             </div>
-            <div class="relative z-10 p-5 flex flex-col items-center text-center space-y-2.5">
-              <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-slate-100 shadow bg-slate-200 flex items-center justify-center text-2xl font-extrabold text-slate-500">
-                <img id="badgePhotoImg" src="" alt="Foto Tecnico" class="hidden w-full h-full object-cover" />
+            <div class="relative z-10 p-5 flex flex-col items-center text-center space-y-2">
+              <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-slate-100 bg-slate-200 flex items-center justify-center text-xl font-extrabold text-slate-500">
+                <img id="badgePhotoImg" src="" alt="Foto" class="hidden w-full h-full object-cover" />
                 <span id="badgePhotoFallback">T</span>
               </div>
-              <div>
-                <div id="badgeNameLabel" class="text-lg font-extrabold text-slate-900">Nome Tecnico</div>
-                <div id="badgePhoneLabel" class="text-xs text-slate-500 mt-0.5"></div>
-              </div>
+              <div id="badgeNameLabel" class="text-base font-extrabold text-slate-900">Nome Tecnico</div>
+              <div id="badgePhoneLabel" class="text-xs text-slate-500"></div>
               <div class="w-full pt-2 border-t border-slate-200 grid grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-slate-50/90 rounded-lg p-2">
-                  <div class="text-slate-400 font-semibold uppercase text-[9px]">Matricola</div>
-                  <div id="badgeCodeLabel" class="font-mono font-bold text-slate-900">TEC-001</div>
-                </div>
-                <div class="bg-slate-50/90 rounded-lg p-2">
-                  <div class="text-slate-400 font-semibold uppercase text-[9px]">F-GAS</div>
-                  <div id="badgeFgasLabel" class="font-mono font-bold text-slate-900">—</div>
-                </div>
+                <div class="bg-slate-50 rounded-lg p-2"><div class="text-[9px] text-slate-400">MATRICOLA</div><div id="badgeCodeLabel" class="font-mono font-bold">TEC-001</div></div>
+                <div class="bg-slate-50 rounded-lg p-2"><div class="text-[9px] text-slate-400">F-GAS</div><div id="badgeFgasLabel" class="font-mono font-bold">—</div></div>
               </div>
             </div>
           </div>
-          <button id="printBadgeBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">🖨 Stampa Tesserino</button>
+          <button id="printBadgeBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">🖨 Stampa</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Modale Icona App (Solo Titolare) -->
-  <div id="ownerLogoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+  <!-- Modali essenziali -->
+  <div id="ownerLogoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Icona App (Solo Titolare)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Protezione tramite PIN personale del titolare.</p>
-        </div>
-        <button id="closeOwnerLogoModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
-      </div>
+      <div class="flex justify-between"><h3 class="font-extrabold">Icona App (Titolare)</h3><button id="closeOwnerLogoModalBtn" type="button">✕</button></div>
       <div id="ownerLogoLockedView" class="space-y-3">
-        <div id="ownerLogoPinHint" class="text-xs text-slate-600 bg-sky-50 border border-sky-200 rounded-xl p-3"></div>
-        <input id="ownerLogoPinInput" type="password" inputmode="numeric" maxlength="12" placeholder="PIN Titolare" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        <div id="ownerLogoPinError" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
-        <button id="unlockOwnerLogoBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-sm font-semibold text-white transition">Sblocca</button>
+        <div id="ownerLogoPinHint" class="text-xs bg-sky-50 border border-sky-200 rounded-xl p-3"></div>
+        <input id="ownerLogoPinInput" type="password" placeholder="PIN" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        <div id="ownerLogoPinError" class="hidden text-xs text-rose-700 bg-rose-50 rounded-xl p-2"></div>
+        <button id="unlockOwnerLogoBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">Sblocca</button>
       </div>
       <div id="ownerLogoUnlockedView" class="hidden space-y-3">
-        <input id="ownerLogoTextInput" type="text" maxlength="3" placeholder="Sigla (es. CP)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        <label for="ownerLogoFileInput" class="block cursor-pointer text-center px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-800 transition">📷 Carica Immagine Logo</label>
+        <input id="ownerLogoTextInput" type="text" maxlength="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        <label for="ownerLogoFileInput" class="block cursor-pointer text-center py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold">📷 Carica Logo</label>
         <input id="ownerLogoFileInput" type="file" accept="image/*" class="hidden" />
-        <button id="saveOwnerLogoBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white transition">Salva Icona</button>
+        <button id="saveOwnerLogoBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Salva</button>
       </div>
     </div>
   </div>
 
-  <!-- Modale Design Cartellino Unico (Solo Titolare) -->
-  <div id="ownerBadgeDesignModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+  <div id="ownerBadgeDesignModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Design Cartellino (Solo Titolare)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Il design caricato verrà applicato in modo uguale a tutti i tesserini.</p>
-        </div>
-        <button id="closeOwnerBadgeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
-      </div>
+      <div class="flex justify-between"><h3 class="font-extrabold">Design Cartellino</h3><button id="closeOwnerBadgeModalBtn" type="button">✕</button></div>
       <div id="ownerBadgeLockedView" class="space-y-3">
-        <div id="ownerBadgePinHint" class="text-xs text-slate-600 bg-sky-50 border border-sky-200 rounded-xl p-3"></div>
-        <input id="ownerBadgePinInput" type="password" inputmode="numeric" maxlength="12" placeholder="PIN Titolare" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        <div id="ownerBadgePinError" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
-        <button id="unlockOwnerBadgeBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-sm font-semibold text-white transition">Sblocca</button>
+        <div id="ownerBadgePinHint" class="text-xs bg-sky-50 border border-sky-200 rounded-xl p-3"></div>
+        <input id="ownerBadgePinInput" type="password" placeholder="PIN" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        <div id="ownerBadgePinError" class="hidden text-xs text-rose-700 bg-rose-50 rounded-xl p-2"></div>
+        <button id="unlockOwnerBadgeBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#004b8d] text-white text-sm font-semibold">Sblocca</button>
       </div>
       <div id="ownerBadgeUnlockedView" class="hidden space-y-3">
-        <div>
-          <label for="globalBadgeColorInput" class="block text-xs font-semibold text-slate-700 mb-1">Colore unico intestazione tesserino</label>
-          <input id="globalBadgeColorInput" type="color" value="#004b8d" class="w-full h-10 rounded-xl bg-white border border-slate-300 cursor-pointer p-1" />
-        </div>
-        <div class="flex items-center gap-2">
-          <label for="globalBadgeDesignFileInput" class="flex-1 cursor-pointer text-center px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-800 transition">🎨 Carica Design / Sfondo</label>
+        <input id="globalBadgeColorInput" type="color" value="#004b8d" class="w-full h-10 rounded-xl border border-slate-300 p-1" />
+        <div class="flex gap-2">
+          <label for="globalBadgeDesignFileInput" class="flex-1 cursor-pointer text-center py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold">🎨 Sfondo</label>
           <input id="globalBadgeDesignFileInput" type="file" accept="image/*" class="hidden" />
-          <button id="removeGlobalBadgeDesignBtn" type="button" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 transition">Rimuovi</button>
+          <button id="removeGlobalBadgeDesignBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold">Rimuovi</button>
         </div>
-        <button id="saveGlobalBadgeDesignBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white transition">Applica a tutti</button>
+        <button id="saveGlobalBadgeDesignBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Applica</button>
       </div>
     </div>
   </div>
 
-  <!-- Modale QR Code Magazzino -->
-  <div id="whQrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xs p-5 text-center space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="whQrTitle" class="text-sm font-extrabold text-slate-900 truncate">QR Code</h3>
-        <button id="closeWhQrModalBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
-      </div>
-      <div class="flex justify-center p-3 bg-slate-50 rounded-xl border border-slate-200">
-        <img id="whQrImg" src="" alt="QR Code" class="w-44 h-44 object-contain" />
-      </div>
+  <div id="whQrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-xs text-center space-y-3">
+      <div class="flex justify-between"><h3 id="whQrTitle" class="text-sm font-bold">QR</h3><button id="closeWhQrModalBtn" type="button">✕</button></div>
+      <img id="whQrImg" src="" alt="QR" class="mx-auto w-40 h-40" />
       <div class="flex gap-2">
-        <a id="whQrDownloadLink" href="#" download="qrcode.png" class="flex-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition">⬇ Scarica</a>
-        <button id="whQrPrintBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-[#004b8d] hover:bg-sky-800 text-xs font-semibold text-white transition">🖨 Stampa</button>
+        <a id="whQrDownloadLink" href="#" download="qr.png" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Scarica</a>
+        <button id="whQrPrintBtn" type="button" class="flex-1 py-2 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">Stampa</button>
       </div>
     </div>
   </div>
 
-  <!-- Modale Lettore Fotocamera (con Simulazione rapida) -->
-  <div id="scannerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">Lettore Codici Magazzino</h3>
-        <button id="closeScannerBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
-      </div>
-      <video id="scannerVideo" class="w-full h-48 bg-slate-900 rounded-xl object-cover" autoplay playsinline></video>
-      <p id="scannerStatus" class="text-xs text-slate-500 text-center">Inquadra un QR Code o codice a barre, oppure inseriscilo manualmente:</p>
+  <div id="scannerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3">
+      <div class="flex justify-between"><h3 class="font-bold">Lettore</h3><button id="closeScannerBtn" type="button">✕</button></div>
+      <video id="scannerVideo" class="w-full h-44 bg-slate-900 rounded-xl" autoplay playsinline></video>
+      <p id="scannerStatus" class="text-xs text-slate-500">Inserisci codice manualmente:</p>
       <div class="flex gap-2">
-        <input id="manualScanCodeInput" type="text" placeholder="Codice articolo..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        <button id="manualScanTriggerBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">Usa</button>
+        <input id="manualScanCodeInput" type="text" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        <button id="manualScanTriggerBtn" type="button" class="px-3 py-2 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">Usa</button>
       </div>
     </div>
   </div>
 
-  <!-- Menù Volante dopo scansione -->
-  <div id="whActionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xs p-5 space-y-4">
-      <h3 class="text-base font-extrabold text-slate-900">Articolo Scansionato</h3>
-      <div id="whActionCodeLabel" class="text-xs font-mono font-bold text-[#004b8d] bg-sky-50 border border-sky-200 rounded-xl px-3 py-2"></div>
+  <div id="whActionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-xs space-y-3">
+      <div id="whActionCodeLabel" class="text-xs font-mono font-bold bg-sky-50 p-2 rounded-xl"></div>
       <div class="grid grid-cols-2 gap-2">
-        <button id="whOpAddBtn" type="button" class="py-2 rounded-xl text-xs font-bold border-2 border-emerald-500 bg-emerald-50 text-emerald-700">➕ Aggiungi</button>
-        <button id="whOpSubBtn" type="button" class="py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-600">➖ Rimuovi</button>
+        <button id="whOpAddBtn" type="button" class="py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold">+ Aggiungi</button>
+        <button id="whOpSubBtn" type="button" class="py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">- Rimuovi</button>
       </div>
       <div class="flex items-center justify-center gap-3">
-        <button id="whActionMinusBtn" type="button" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg">−</button>
-        <input id="whActionQtyInput" type="number" min="1" value="1" class="w-20 text-center rounded-xl border border-slate-300 py-2 font-bold text-lg" />
-        <button id="whActionPlusBtn" type="button" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg">+</button>
+        <button id="whActionMinusBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 font-bold">−</button>
+        <input id="whActionQtyInput" type="number" min="1" value="1" class="w-16 text-center rounded-xl border py-1.5 font-bold" />
+        <button id="whActionPlusBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 font-bold">+</button>
       </div>
       <div class="flex gap-2">
-        <button id="whActionCancelBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700">Annulla</button>
-        <button id="whActionConfirmBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-[#004b8d] text-xs font-semibold text-white">Conferma</button>
+        <button id="whActionCancelBtn" type="button" class="flex-1 py-2 rounded-xl bg-slate-100 text-xs font-semibold">Annulla</button>
+        <button id="whActionConfirmBtn" type="button" class="flex-1 py-2 rounded-xl bg-[#004b8d] text-white text-xs font-semibold">Conferma</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl"></div>
+
+  <!-- Modale Guida Installazione Android / iOS -->
+  <div id="installGuideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Installa ClimaPro</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Aggiungi l’app alla schermata Home su Android, iOS o desktop.</p>
+        </div>
+        <button id="closeInstallGuideBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-700">
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-1">
+          <div class="font-bold text-[#004b8d]">🤖 Android / Chrome / Edge</div>
+          <p>Tocca il menu <strong>⋮</strong> in alto a destra e seleziona <strong>“Installa app”</strong> o <strong>“Aggiungi a schermata Home”</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">🍎 iPhone / iPad (Safari)</div>
+          <p>Tocca l’icona <strong>Condividi</strong> e scegli <strong>“Aggiungi alla schermata Home”</strong>.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="confirmInstallPromptBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Installa ora</button>
+        <button id="closeInstallGuideFooterBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Chiudi</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const STORAGE_KEY = 'clima_pro_state_v2';
@@ -767,320 +601,41 @@
     let scannerStream = null;
     let pendingScanCode = '';
     let pendingScanOp = 'add';
-    let planTool = 'pen';
-    let planDrawing = false;
-    let planStartX = 0;
-    let planStartY = 0;
-    let planHistory = [];
-    let planBaseSnapshot = null;
     let quoteBuilderItems = [{ desc: 'Installazione climatizzatore split inverter', qty: 1, price: 450 }];
     let quoteSignatureDataUrl = '';
-    let quoteSigDrawing = false;
-    let quoteSigHasInk = false;
+    let deferredPwaPrompt = null;
 
-    let state = {
-      appBranding: { ownerPin: '', logoText: 'CP', logoDataUrl: '', badgeColor: '#004b8d', badgeDesignDataUrl: '' },
-      colors: { wall: '#e2e8f0', floor: '#cbd5e1', split: '#f8fafc', pipe: '#0284c7', theme: '#004b8d' },
-      users: [
-        { id: 'u1', name: 'Mario Rossi', email: 'mario@climapro.it', role: 'Titolare', phone: '', code: 'TIT-001', fgas: '', photo: '' },
-        { id: 'u2', name: 'Luca Bianchi', email: 'luca@climapro.it', role: 'Tecnico', phone: '', code: 'TEC-002', fgas: '', photo: '' }
-      ],
-      notifications: [
-        { id: 'n1', title: 'Benvenuto in Clima Pro', body: 'Tutte le sezioni sono attive e pronte all\'uso.', unread: true }
-      ],
-      quotes: [],
-      catalog: [],
-      plans: [],
-      manuals: [],
-      tools: [],
-      agenda: [],
-      reportPhotos: [],
-      warehouse: []
-    };
+    function createDefaultState() {
+      return {
+        appBranding: { ownerPin: '', logoText: 'CP', logoDataUrl: '', badgeColor: '#004b8d', badgeDesignDataUrl: '' },
+        colors: { wall: '#e2e8f0', floor: '#cbd5e1', split: '#f8fafc', pipe: '#0284c7', theme: '#004b8d' },
+        users: [
+          { id: 'u1', name: 'Mario Rossi', email: 'mario@climapro.it', role: 'Titolare', phone: '', code: 'TIT-001', fgas: '', photo: '' },
+          { id: 'u2', name: 'Luca Bianchi', email: 'luca@climapro.it', role: 'Tecnico', phone: '', code: 'TEC-002', fgas: '', photo: '' }
+        ],
+        notifications: [{ id: 'n1', title: 'Benvenuto in Clima Pro', body: 'Interfaccia pronta.', unread: true }],
+        quotes: [], catalog: [], plans: [], manuals: [], tools: [], agenda: [], reportPhotos: [], warehouse: []
+      };
+    }
+
+    window.state = createDefaultState();
 
     function loadState() {
+      const base = createDefaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = Object.assign(state, parsed);
-          state.appBranding = Object.assign({ ownerPin: '', logoText: 'CP', logoDataUrl: '', badgeColor: '#004b8d', badgeDesignDataUrl: '' }, parsed.appBranding || {});
-          state.colors = Object.assign({ wall: '#e2e8f0', floor: '#cbd5e1', split: '#f8fafc', pipe: '#0284c7', theme: '#004b8d' }, parsed.colors || {});
+          window.state = Object.assign({}, base, parsed || {});
+          window.state.appBranding = Object.assign({}, base.appBranding, (parsed && parsed.appBranding) || {});
+          window.state.colors = Object.assign({}, base.colors, (parsed && parsed.colors) || {});
         }
-      } catch (e) {
-        console.error('Errore caricamento dati:', e);
-      }
-    }
-
-    let scene3dInitialized = false;
-    let scene3dMats = {};
-    function applyAppThemeColor(hex) {
-      const header = document.querySelector('header');
-      if (header) header.style.backgroundColor = hex;
-      const nav = document.querySelector('header nav');
-      if (nav) nav.style.backgroundColor = hex;
-    }
-
-    function init3DScene() {
-      const container = document.getElementById('scene3dContainer');
-      if (!container || typeof THREE === 'undefined' || scene3dInitialized) return;
-      const w = container.clientWidth || 640;
-      const h = container.clientHeight || 360;
-
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#0f172a');
-
-      const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-      let rotY = 0.6;
-      let rotX = 0.45;
-      let dist = 9;
-      function updateCam() {
-        camera.position.x = dist * Math.sin(rotY) * Math.cos(rotX);
-        camera.position.y = dist * Math.sin(rotX);
-        camera.position.z = dist * Math.cos(rotY) * Math.cos(rotX);
-        camera.lookAt(0, 1.2, 0);
-      }
-      updateCam();
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(w, h);
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const amb = new THREE.AmbientLight(0xffffff, 0.75);
-      scene.add(amb);
-      const dir = new THREE.DirectionalLight(0xffffff, 0.7);
-      dir.position.set(5, 10, 7);
-      scene.add(dir);
-
-      scene3dMats.floor = new THREE.MeshStandardMaterial({ color: state.colors.floor });
-      scene3dMats.wall = new THREE.MeshStandardMaterial({ color: state.colors.wall });
-      scene3dMats.split = new THREE.MeshStandardMaterial({ color: state.colors.split });
-      scene3dMats.pipe = new THREE.MeshStandardMaterial({ color: state.colors.pipe });
-
-      const floor = new THREE.Mesh(new THREE.BoxGeometry(6, 0.2, 5), scene3dMats.floor);
-      floor.position.y = -0.1;
-      scene.add(floor);
-
-      const wallBack = new THREE.Mesh(new THREE.BoxGeometry(6, 3.2, 0.2), scene3dMats.wall);
-      wallBack.position.set(0, 1.6, -2.4);
-      scene.add(wallBack);
-
-      const wallSide = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.2, 5), scene3dMats.wall);
-      wallSide.position.set(-2.9, 1.6, 0);
-      scene.add(wallSide);
-
-      const split = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.45, 0.35), scene3dMats.split);
-      split.position.set(0, 2.5, -2.15);
-      scene.add(split);
-
-      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 16), scene3dMats.pipe);
-      pipe.position.set(0.95, 1.4, -2.2);
-      scene.add(pipe);
-
-      let dragging = false, lx = 0, ly = 0;
-      const onDown = (x, y) => { dragging = true; lx = x; ly = y; };
-      const onMove = (x, y) => {
-        if (!dragging) return;
-        rotY -= (x - lx) * 0.01;
-        rotX = Math.max(0.1, Math.min(1.3, rotX + (y - ly) * 0.01));
-        lx = x; ly = y;
-        updateCam();
-      };
-      const onUp = () => { dragging = false; };
-
-      renderer.domElement.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
-      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
-      window.addEventListener('mouseup', onUp);
-      renderer.domElement.addEventListener('touchstart', e => { if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-      window.addEventListener('touchmove', e => { if (dragging && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-      window.addEventListener('touchend', onUp);
-
-      document.getElementById('reset3dCamBtn')?.addEventListener('click', () => {
-        rotY = 0.6; rotX = 0.45; dist = 9; updateCam();
-      });
-
-      const syncResize = () => {
-        const nw = container.clientWidth;
-        const nh = container.clientHeight;
-        if (nw > 0 && nh > 0) {
-          camera.aspect = nw / nh;
-          camera.updateProjectionMatrix();
-          renderer.setSize(nw, nh);
-        }
-      };
-      window.addEventListener('resize', syncResize);
-      window._resize3DScene = syncResize;
-
-      function animate() {
-        requestAnimationFrame(animate);
-        renderer.render(scene, camera);
-      }
-      animate();
-      scene3dInitialized = true;
-    }
-
-    function initPlanCanvas() {
-      const canvas = document.getElementById('planCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      function drawGrid() {
-        ctx.save();
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = '#f1f5f9';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < canvas.width; x += 24) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-        }
-        for (let y = 0; y < canvas.height; y += 24) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      function resizeCanvas() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        const prev = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
-        canvas.width = Math.round(rect.width);
-        canvas.height = Math.round(rect.height);
-        drawGrid();
-        if (prev && planHistory.length > 0) {
-          const img = new Image();
-          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          img.src = prev;
-        }
-      }
-
-      function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const pt = e.touches ? e.touches[0] : e;
-        return {
-          x: (pt.clientX - rect.left) * (canvas.width / rect.width),
-          y: (pt.clientY - rect.top) * (canvas.height / rect.height)
-        };
-      }
-
-      function saveHistory() {
-        if (planHistory.length > 20) planHistory.shift();
-        planHistory.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
-      }
-
-      function startDraw(e) {
-        if (e.cancelable) e.preventDefault();
-        const pos = getPos(e);
-        const color = document.getElementById('planColorInput')?.value || '#0f172a';
-        const label = (document.getElementById('planLabelInput')?.value || '').trim();
-        saveHistory();
-
-        if (planTool === 'split' || planTool === 'unit' || planTool === 'pipe') {
-          const icon = planTool === 'split' ? '❄️ Split' : planTool === 'unit' ? '🌀 Unità' : '💧 Acqua';
-          ctx.save();
-          ctx.fillStyle = planTool === 'pipe' ? '#0284c7' : '#004b8d';
-          ctx.beginPath();
-          ctx.roundRect(pos.x - 36, pos.y - 14, 72, 28, 8);
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 11px Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(label || icon, pos.x, pos.y);
-          ctx.restore();
-          return;
-        }
-
-        planDrawing = true;
-        planStartX = pos.x;
-        planStartY = pos.y;
-        planBaseSnapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
-
-        if (planTool === 'pen') {
-          ctx.beginPath();
-          ctx.moveTo(pos.x, pos.y);
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 3;
-          ctx.lineCap = 'round';
-        }
-      }
-
-      function moveDraw(e) {
-        if (!planDrawing) return;
-        if (e.cancelable) e.preventDefault();
-        const pos = getPos(e);
-        const color = document.getElementById('planColorInput')?.value || '#0f172a';
-
-        if (planTool === 'pen') {
-          ctx.lineTo(pos.x, pos.y);
-          ctx.stroke();
-        } else if (planBaseSnapshot) {
-          ctx.putImageData(planBaseSnapshot, 0, 0);
-          ctx.save();
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 3;
-          if (planTool === 'line') {
-            ctx.beginPath();
-            ctx.moveTo(planStartX, planStartY);
-            ctx.lineTo(pos.x, pos.y);
-            ctx.stroke();
-          } else if (planTool === 'rect') {
-            ctx.strokeRect(planStartX, planStartY, pos.x - planStartX, pos.y - planStartY);
-          }
-          ctx.restore();
-        }
-      }
-
-      function endDraw() {
-        planDrawing = false;
-        planBaseSnapshot = null;
-      }
-
-      canvas.addEventListener('mousedown', startDraw);
-      canvas.addEventListener('mousemove', moveDraw);
-      window.addEventListener('mouseup', endDraw);
-      canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
-      window.addEventListener('touchend', endDraw);
-
-      document.querySelectorAll('.plan-tool-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          planTool = btn.dataset.tool || 'pen';
-          document.querySelectorAll('.plan-tool-btn').forEach(b => {
-            b.className = 'plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition';
-          });
-          btn.className = 'plan-tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#004b8d] text-white transition';
-        });
-      });
-
-      document.getElementById('planUndoBtn')?.addEventListener('click', () => {
-        const last = planHistory.pop();
-        if (last) ctx.putImageData(last, 0, 0);
-      });
-      document.getElementById('planClearBtn')?.addEventListener('click', () => {
-        saveHistory();
-        drawGrid();
-      });
-      document.getElementById('planSaveCanvasBtn')?.addEventListener('click', () => {
-        const type = document.getElementById('planTypeSelect')?.value || 'Clima';
-        state.plans = state.plans || [];
-        state.plans.unshift({ type, src: canvas.toDataURL('image/png') });
-        saveState();
-        renderPlans();
-        showToast('Mappa salvata in archivio');
-      });
-
-      window.addEventListener('resize', resizeCanvas);
-      window._resizePlanCanvas = resizeCanvas;
-      resizeCanvas();
+      } catch (e) { console.error(e); }
+      return window.state;
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Errore salvataggio dati:', e);
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(window.state)); } catch (e) { console.error(e); }
     }
 
     function showToast(msg) {
@@ -1089,91 +644,45 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    function addNotification(title, body) {
-      state.notifications.unshift({ id: 'n' + Date.now(), title, body, unread: true });
-      saveState();
-      renderNotifications();
+    function applyAppThemeColor(hex) {
+      const color = /^#[0-9a-fA-F]{6}$/.test(String(hex || '').trim()) ? hex : '#004b8d';
+      const header = document.querySelector('header');
+      if (header) header.style.backgroundColor = color;
+    }
+
+    function renderAppBranding() {
+      const b = window.state.appBranding || {};
+      const img = document.getElementById('appLogoImg');
+      const txt = document.getElementById('appLogoText');
+      if (b.logoDataUrl) { img.src = b.logoDataUrl; img.classList.remove('hidden'); txt.classList.add('hidden'); }
+      else { img.classList.add('hidden'); txt.textContent = b.logoText || 'CP'; txt.classList.remove('hidden'); }
     }
 
     function renderNotifications() {
-      const unread = state.notifications.filter(n => n.unread).length;
-      const dot = document.getElementById('notifDot');
-      const count = document.getElementById('notifUnreadCount');
+      const notifs = window.state.notifications || [];
+      const unread = notifs.filter(n => n.unread).length;
+      document.getElementById('notifDot')?.classList.toggle('hidden', unread === 0);
+      const cnt = document.getElementById('notifUnreadCount');
+      if (cnt) cnt.textContent = unread ? `(${unread})` : '';
       const list = document.getElementById('notifList');
-      if (dot) dot.classList.toggle('hidden', unread === 0);
-      if (count) count.textContent = unread ? `(${unread})` : '';
       if (!list) return;
-      if (!state.notifications.length) {
-        list.innerHTML = '<div class="p-4 text-center text-xs text-slate-400">Nessuna notifica</div>';
-        return;
-      }
-      list.innerHTML = state.notifications.map(n => `
-        <button type="button" data-nid="${n.id}" class="notif-item w-full text-left px-4 py-3 hover:bg-slate-50 transition ${n.unread ? 'bg-sky-50/60' : ''}">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-900">${n.title}</span>
-            ${n.unread ? '<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>' : ''}
-          </div>
-          <div class="text-[11px] text-slate-600 mt-0.5">${n.body}</div>
-        </button>
-      `).join('');
-      list.querySelectorAll('.notif-item').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = state.notifications.find(x => x.id === btn.dataset.nid);
-          if (item) { item.unread = false; saveState(); renderNotifications(); }
-        });
-      });
+      list.innerHTML = notifs.length
+        ? notifs.map(n => `<div class="px-4 py-3 text-xs ${n.unread ? 'bg-sky-50' : ''}"><div class="font-bold">${n.title}</div><div class="text-slate-600">${n.body}</div></div>`).join('')
+        : '<div class="p-4 text-center text-xs text-slate-400">Nessuna notifica</div>';
     }
 
     function renderHome() {
-      const lowStock = (state.warehouse || []).filter(it => Number(it.qty || 0) < 5);
-      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-      setTxt('homeKpiAgenda', (state.agenda || []).length);
-      setTxt('homeKpiQuotes', (state.quotes || []).length);
-      setTxt('homeKpiLowStock', lowStock.length);
-      setTxt('homeKpiUsers', (state.users || []).length);
-
-      const agendaBox = document.getElementById('homeUpcomingAgenda');
-      if (agendaBox) {
-        const upcoming = (state.agenda || []).slice(0, 4);
-        agendaBox.innerHTML = upcoming.length
-          ? upcoming.map(a => `<div class="py-2.5 flex items-center justify-between gap-2"><span class="font-semibold text-slate-800">${a.title}</span><span class="text-[11px] text-slate-400">${a.date || 'Senza data'}</span></div>`).join('')
-          : '<div class="py-4 text-center text-slate-400">Nessun intervento programmato.</div>';
-      }
-
-      const lowBox = document.getElementById('homeLowStockList');
-      if (lowBox) {
-        lowBox.innerHTML = lowStock.length
-          ? lowStock.slice(0, 4).map(it => `<div class="py-2.5 flex items-center justify-between gap-2"><span class="font-semibold text-slate-800">${it.code} — ${it.name}</span><span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 font-bold text-[11px]">${it.qty} pz</span></div>`).join('')
-          : '<div class="py-4 text-center text-emerald-700 font-medium">Tutte le scorte sono sopra i 5 pezzi.</div>';
-      }
-    }
-
-    function activateTab(tabKey) {
-      if (!tabKey) return;
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        const active = b.dataset.tab === tabKey;
-        b.className = active
-          ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-[#004b8d] transition'
-          : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 transition';
-      });
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + tabKey)?.classList.remove('hidden');
-      if (tabKey === 'home') renderHome();
-      if (tabKey === 'piantine') {
-        setTimeout(() => {
-          if (window._resizePlanCanvas) window._resizePlanCanvas();
-          init3DScene();
-          if (window._resize3DScene) window._resize3DScene();
-        }, 30);
-      }
-      if (tabKey === 'preventivi') {
-        setTimeout(() => {
-          if (window._syncQuoteSignatureCanvas) window._syncQuoteSignatureCanvas();
-        }, 30);
-      }
+      const s = window.state;
+      const low = (s.warehouse || []).filter(i => Number(i.qty || 0) < 5);
+      document.getElementById('homeKpiAgenda').textContent = String((s.agenda || []).length);
+      document.getElementById('homeKpiQuotes').textContent = String((s.quotes || []).length);
+      document.getElementById('homeKpiLowStock').textContent = String(low.length);
+      document.getElementById('homeKpiUsers').textContent = String((s.users || []).length);
+      document.getElementById('homeUpcomingAgenda').innerHTML = (s.agenda || []).slice(0, 4).map(a => `<div class="py-2 flex justify-between"><span class="font-semibold">${a.title}</span><span class="text-slate-400">${a.date || ''}</span></div>`).join('') || '<div class="py-3 text-slate-400">Nessun intervento</div>';
+      document.getElementById('homeLowStockList').innerHTML = low.slice(0, 4).map(i => `<div class="py-2 flex justify-between"><span>${i.code} — ${i.name}</span><span class="font-bold text-rose-600">${i.qty} pz</span></div>`).join('') || '<div class="py-3 text-emerald-700">Scorte OK</div>';
     }
 
     function computeBtu() {
@@ -1181,562 +690,380 @@
       const h = Number(document.getElementById('btuH')?.value || 2.7);
       const coeff = Number(document.getElementById('btuExp')?.value || 350);
       const btu = Math.round(mq * h * coeff);
-      const kw = (btu / 3412).toFixed(1);
-      const btuEl = document.getElementById('btuValueText');
-      const kwEl = document.getElementById('btuKwText');
-      if (btuEl) btuEl.textContent = btu.toLocaleString('it-IT') + ' BTU';
-      if (kwEl) kwEl.textContent = `Circa ${kw} kW frigoriferi`;
-    }
-
-    function renderQuotes() {
-      const list = document.getElementById('quotesList');
-      const q = (document.getElementById('quoteSearchInput')?.value || '').trim().toLowerCase();
-      if (!list) return;
-      const items = (state.quotes || []).filter(item =>
-        !q ||
-        String(item.code || '').toLowerCase().includes(q) ||
-        String(item.client || '').toLowerCase().includes(q)
-      );
-      if (!items.length) {
-        list.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">Nessun preventivo nello storico.</div>';
-        return;
-      }
-      list.innerHTML = items.map(item => `
-        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="font-bold text-sm text-slate-900">${item.code} — ${item.client}</div>
-            <div class="text-xs text-slate-500">${item.date || 'Senza data'} · ${(item.items || []).length} voci · IVA ${item.vatRate ?? 22}%</div>
-            ${item.notes ? `<div class="text-[11px] text-slate-500 mt-0.5">${item.notes}</div>` : ''}
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="text-sm font-extrabold text-emerald-700">€ ${Number(item.total || 0).toFixed(2)}</span>
-            <button data-qid="${item.id}" class="load-quote-btn text-xs text-[#004b8d] hover:underline font-semibold">Carica</button>
-            <button data-qid="${item.id}" class="del-quote-btn text-xs text-rose-600 hover:underline font-semibold">Elimina</button>
-          </div>
-        </div>
-      `).join('');
-      list.querySelectorAll('.load-quote-btn').forEach(b => b.addEventListener('click', () => {
-        const found = (state.quotes || []).find(x => x.id === b.dataset.qid);
-        if (!found) return;
-        document.getElementById('quoteCode').value = found.code || '';
-        document.getElementById('quoteClient').value = found.client || '';
-        document.getElementById('quoteDate').value = found.date || '';
-        document.getElementById('quoteVatRate').value = String(found.vatRate ?? 22);
-        document.getElementById('quoteNotes').value = found.notes || '';
-        quoteBuilderItems = Array.isArray(found.items) && found.items.length
-          ? found.items.map(r => ({ desc: r.desc || '', qty: Number(r.qty || 1), price: Number(r.price || 0) }))
-          : [{ desc: found.client || 'Voce', qty: 1, price: Number(found.total || 0) }];
-        renderQuoteBuilder();
-        showToast('Preventivo caricato nell\'editor');
-      }));
-      list.querySelectorAll('.del-quote-btn').forEach(b => b.addEventListener('click', () => {
-        state.quotes = state.quotes.filter(x => x.id !== b.dataset.qid);
-        saveState(); renderQuotes();
-      }));
-    }
-
-    function computeQuoteBuilderTotals() {
-      const subtotal = quoteBuilderItems.reduce((sum, r) => sum + (Number(r.qty || 0) * Number(r.price || 0)), 0);
-      const vatRate = Number(document.getElementById('quoteVatRate')?.value ?? 22);
-      const vat = subtotal * (vatRate / 100);
-      const total = subtotal + vat;
-      const fmt = v => '€ ' + v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const subEl = document.getElementById('quoteSubtotalText');
-      const vatEl = document.getElementById('quoteVatText');
-      const totEl = document.getElementById('quoteTotalText');
-      if (subEl) subEl.textContent = fmt(subtotal);
-      if (vatEl) vatEl.textContent = fmt(vat);
-      if (totEl) totEl.textContent = fmt(total);
-      renderQuotePreviewSheet({ subtotal, vat, total, vatRate });
-      return { subtotal, vat, total, vatRate };
-    }
-
-    function renderQuotePreviewSheet(totals) {
-      const sheet = document.getElementById('quotePreviewSheet');
-      if (!sheet) return;
-      const style = document.getElementById('quoteLayoutStyle')?.value || 'classic';
-      const themeColor = state.colors?.theme || '#004b8d';
-      const code = (document.getElementById('quoteCode')?.value || '').trim() || 'BOZZA';
-      const client = (document.getElementById('quoteClient')?.value || '').trim() || 'Cliente da indicare';
-      const date = (document.getElementById('quoteDate')?.value || '').trim() || new Date().toISOString().slice(0, 10);
-      const notes = (document.getElementById('quoteNotes')?.value || '').trim();
-      const fmt = v => '€ ' + Number(v || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-      const rows = (quoteBuilderItems || []).map((r, i) => {
-        const qty = Number(r.qty || 0);
-        const price = Number(r.price || 0);
-        const lineTotal = qty * price;
-        return `
-          <tr class="border-b border-slate-100">
-            <td class="py-2.5 pr-3 text-xs text-slate-400">${i + 1}</td>
-            <td class="py-2.5 pr-3 text-xs font-medium text-slate-800">${r.desc || '—'}</td>
-            <td class="py-2.5 px-2 text-xs text-center text-slate-700">${qty}</td>
-            <td class="py-2.5 px-2 text-xs text-right text-slate-700">${fmt(price)}</td>
-            <td class="py-2.5 pl-2 text-xs text-right font-bold text-slate-900">${fmt(lineTotal)}</td>
-          </tr>
-        `;
-      }).join('');
-
-      const headerHtml = style === 'modern'
-        ? `<div class="rounded-xl p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background:${themeColor}">
-             <div>
-               <div class="text-xs uppercase tracking-widest opacity-80 font-bold">Preventivo Tecnico</div>
-               <div class="text-xl font-extrabold mt-0.5">${state.appBranding?.logoText || 'Clima Pro'} Impianti</div>
-             </div>
-             <div class="text-left sm:text-right text-xs">
-               <div class="font-bold text-sm">${code}</div>
-               <div class="opacity-85">Data: ${date}</div>
-             </div>
-           </div>`
-        : `<div class="pb-4 border-b-2 flex flex-col sm:flex-row sm:items-end justify-between gap-3" style="border-color:${themeColor}">
-             <div>
-               <div class="text-xl font-extrabold" style="color:${themeColor}">${state.appBranding?.logoText || 'Clima Pro'} Impianti</div>
-               <div class="text-xs text-slate-500">Installazione, manutenzione e assistenza climatizzazione</div>
-             </div>
-             <div class="text-left sm:text-right text-xs text-slate-600">
-               <div class="font-bold text-slate-900">Preventivo ${code}</div>
-               <div>Data: ${date}</div>
-             </div>
-           </div>`;
-
-      sheet.innerHTML = `
-        ${headerHtml}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
-            <div class="text-[10px] font-bold uppercase text-slate-400">Spett.le Cliente</div>
-            <div class="font-bold text-sm text-slate-900 mt-1">${client}</div>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
-            <div class="text-[10px] font-bold uppercase text-slate-400">Aliquota IVA</div>
-            <div class="font-bold text-sm text-slate-900 mt-1">${totals.vatRate}%</div>
-          </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-300 text-[11px] font-bold uppercase text-slate-500">
-                <th class="py-2 pr-3">#</th>
-                <th class="py-2 pr-3">Descrizione</th>
-                <th class="py-2 px-2 text-center">Q.tà</th>
-                <th class="py-2 px-2 text-right">Unitario</th>
-                <th class="py-2 pl-2 text-right">Importo</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-        <div class="flex flex-col sm:flex-row justify-between gap-4 pt-2">
-          <div class="text-xs text-slate-500 max-w-md">
-            <div class="font-bold text-slate-700 mb-1">Note / Condizioni</div>
-            <p>${notes || 'Validità offerta 30 giorni. Condizioni di pagamento da concordare.'}</p>
-          </div>
-          <div class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-xs">
-            <div class="flex justify-between text-slate-600"><span>Imponibile</span><span class="font-semibold">${fmt(totals.subtotal)}</span></div>
-            <div class="flex justify-between text-slate-600"><span>IVA (${totals.vatRate}%)</span><span class="font-semibold">${fmt(totals.vat)}</span></div>
-            <div class="flex justify-between text-sm font-extrabold pt-1.5 border-t border-slate-300" style="color:${themeColor}"><span>Totale</span><span>${fmt(totals.total)}</span></div>
-          </div>
-        </div>
-        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs">
-          <div class="text-slate-500">Accettazione preventivo per presa visione e conferma.</div>
-          <div class="w-full sm:w-64 text-center">
-            ${quoteSignatureDataUrl
-              ? `<img src="${quoteSignatureDataUrl}" alt="Firma Cliente" class="mx-auto h-16 object-contain border-b border-slate-400 pb-1" />`
-              : `<div class="h-16 border-b border-dashed border-slate-300 flex items-end justify-center pb-1 text-[11px] text-slate-400">In attesa di firma</div>`
-            }
-            <div class="text-[10px] font-bold uppercase text-slate-500 mt-1">Firma del Cliente</div>
-          </div>
-        </div>
-      `;
-    }
-
-    function initQuoteSignatureCanvas() {
-      const canvas = document.getElementById('quoteSignatureCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      function resizeSig() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        const prev = quoteSignatureDataUrl;
-        canvas.width = Math.round(rect.width);
-        canvas.height = Math.round(rect.height);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2.4;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        if (prev) {
-          const img = new Image();
-          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          img.src = prev;
-        }
-      }
-
-      function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const pt = e.touches ? e.touches[0] : e;
-        return {
-          x: (pt.clientX - rect.left) * (canvas.width / rect.width),
-          y: (pt.clientY - rect.top) * (canvas.height / rect.height)
-        };
-      }
-
-      const start = (e) => {
-        if (e.cancelable) e.preventDefault();
-        const pos = getPos(e);
-        quoteSigDrawing = true;
-        quoteSigHasInk = true;
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-      };
-      const move = (e) => {
-        if (!quoteSigDrawing) return;
-        if (e.cancelable) e.preventDefault();
-        const pos = getPos(e);
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-      };
-      const end = () => {
-        if (!quoteSigDrawing) return;
-        quoteSigDrawing = false;
-        if (quoteSigHasInk) {
-          quoteSignatureDataUrl = canvas.toDataURL('image/png');
-          computeQuoteBuilderTotals();
-        }
-      };
-
-      canvas.addEventListener('mousedown', start);
-      canvas.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      canvas.addEventListener('touchstart', start, { passive: false });
-      canvas.addEventListener('touchmove', move, { passive: false });
-      window.addEventListener('touchend', end);
-
-      document.getElementById('clearQuoteSigBtn')?.addEventListener('click', () => {
-        quoteSignatureDataUrl = '';
-        quoteSigHasInk = false;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        computeQuoteBuilderTotals();
-        showToast('Firma rimossa');
-      });
-
-      window._clearQuoteSignatureCanvas = () => {
-        quoteSignatureDataUrl = '';
-        quoteSigHasInk = false;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      };
-      window._syncQuoteSignatureCanvas = resizeSig;
-      window.addEventListener('resize', resizeSig);
-      resizeSig();
+      document.getElementById('btuValueText').textContent = btu.toLocaleString('it-IT') + ' BTU';
+      document.getElementById('btuKwText').textContent = `Circa ${(btu / 3412).toFixed(1)} kW frigoriferi`;
     }
 
     function renderQuoteBuilder() {
       const sel = document.getElementById('quoteCatalogSelect');
-      if (sel) {
-        const current = sel.value;
-        sel.innerHTML = '<option value="">-- Importa voce dal Listino --</option>' +
-          (state.catalog || []).map(c => `<option value="${c.id}">${c.name} (€ ${Number(c.price || 0).toFixed(2)})</option>`).join('');
-        sel.value = current;
-      }
+      if (sel) sel.innerHTML = '<option value="">-- Dal Listino --</option>' + (window.state.catalog || []).map(c => `<option value="${c.id}">${c.name} (€ ${Number(c.price || 0).toFixed(2)})</option>`).join('');
       const box = document.getElementById('quoteItemsContainer');
       if (!box) return;
-      if (!quoteBuilderItems.length) {
-        quoteBuilderItems.push({ desc: '', qty: 1, price: 0 });
-      }
+      if (!quoteBuilderItems.length) quoteBuilderItems.push({ desc: '', qty: 1, price: 0 });
       box.innerHTML = quoteBuilderItems.map((r, idx) => `
         <div class="grid grid-cols-12 gap-2 items-center">
-          <input type="text" data-qidx="${idx}" data-field="desc" value="${String(r.desc || '').replace(/"/g, '&quot;')}" placeholder="Descrizione voce / materiale" class="q-item-inp col-span-6 sm:col-span-7 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
-          <input type="number" min="1" step="1" data-qidx="${idx}" data-field="qty" value="${Number(r.qty || 1)}" class="q-item-inp col-span-2 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs text-center" />
-          <input type="number" min="0" step="0.01" data-qidx="${idx}" data-field="price" value="${Number(r.price || 0)}" class="q-item-inp col-span-3 sm:col-span-2 rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs text-right" />
-          <button type="button" data-qidx="${idx}" class="del-q-item-btn col-span-1 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">✕</button>
+          <input type="text" data-idx="${idx}" data-f="desc" value="${String(r.desc || '').replace(/"/g, '&quot;')}" class="q-inp col-span-6 rounded-xl border bg-white px-3 py-1.5 text-xs" />
+          <input type="number" min="1" data-idx="${idx}" data-f="qty" value="${Number(r.qty || 1)}" class="q-inp col-span-2 rounded-xl border bg-white px-2 py-1.5 text-xs text-center" />
+          <input type="number" min="0" step="0.01" data-idx="${idx}" data-f="price" value="${Number(r.price || 0)}" class="q-inp col-span-3 rounded-xl border bg-white px-2 py-1.5 text-xs text-right" />
+          <button type="button" data-idx="${idx}" class="q-del col-span-1 text-rose-600 font-bold text-xs">✕</button>
         </div>
       `).join('');
+      box.querySelectorAll('.q-inp').forEach(inp => inp.addEventListener('input', () => {
+        const i = Number(inp.dataset.idx), f = inp.dataset.f;
+        quoteBuilderItems[i][f] = f === 'desc' ? inp.value : Number(inp.value || 0);
+        renderQuotesTotals();
+      }));
+      box.querySelectorAll('.q-del').forEach(btn => btn.addEventListener('click', () => {
+        quoteBuilderItems.splice(Number(btn.dataset.idx), 1);
+        renderQuoteBuilder();
+      }));
+      renderQuotesTotals();
+    }
 
-      box.querySelectorAll('.q-item-inp').forEach(inp => {
-        inp.addEventListener('input', () => {
-          const i = Number(inp.dataset.qidx);
-          const f = inp.dataset.field;
-          if (!quoteBuilderItems[i]) return;
-          quoteBuilderItems[i][f] = f === 'desc' ? inp.value : Number(inp.value || 0);
-          computeQuoteBuilderTotals();
-        });
-      });
-      box.querySelectorAll('.del-q-item-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          quoteBuilderItems.splice(Number(btn.dataset.qidx), 1);
-          renderQuoteBuilder();
-        });
-      });
-      computeQuoteBuilderTotals();
+    function renderQuotesTotals() {
+      const sub = quoteBuilderItems.reduce((s, r) => s + Number(r.qty || 0) * Number(r.price || 0), 0);
+      const vatRate = Number(document.getElementById('quoteVatRate')?.value || 0);
+      const vat = sub * (vatRate / 100);
+      const tot = sub + vat;
+      const fmt = v => '€ ' + v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const sEl = document.getElementById('quoteSubtotalText');
+      const vEl = document.getElementById('quoteVatText');
+      const tEl = document.getElementById('quoteTotalText');
+      if (sEl) sEl.textContent = fmt(sub);
+      if (vEl) vEl.textContent = fmt(vat);
+      if (tEl) tEl.textContent = fmt(tot);
+      const sheet = document.getElementById('quotePreviewSheet');
+      if (sheet) {
+        const code = (document.getElementById('quoteCode')?.value || '').trim() || 'BOZZA';
+        const client = (document.getElementById('quoteClient')?.value || '').trim() || 'Cliente';
+        const date = document.getElementById('quoteDate')?.value || new Date().toISOString().slice(0, 10);
+        const style = document.getElementById('quoteLayoutStyle')?.value || 'classic';
+        const theme = window.state.colors?.theme || '#004b8d';
+        sheet.innerHTML = `
+          <div class="${style === 'modern' ? 'rounded-xl p-4 text-white' : 'pb-3 border-b-2'}" style="${style === 'modern' ? `background:${theme}` : `border-color:${theme}`}">
+            <div class="flex justify-between items-start">
+              <div><div class="font-extrabold text-base">ClimaPro</div><div class="text-xs opacity-80">Preventivo ${code}</div></div>
+              <div class="text-xs text-right"><div>Cliente: <strong>${client}</strong></div><div>Data: ${date}</div></div>
+            </div>
+          </div>
+          <div class="text-xs space-y-1">
+            ${quoteBuilderItems.map(r => `<div class="flex justify-between border-b border-slate-100 py-1"><span>${r.desc || 'Voce'} × ${r.qty}</span><span class="font-semibold">${fmt(Number(r.qty || 0) * Number(r.price || 0))}</span></div>`).join('')}
+          </div>
+          <div class="flex justify-between items-end pt-2 text-xs">
+            <div class="font-extrabold text-sm" style="color:${theme}">Totale: ${fmt(tot)}</div>
+            <div class="text-center">${quoteSignatureDataUrl ? `<img src="${quoteSignatureDataUrl}" alt="Firma" class="h-12 object-contain" />` : '<span class="text-slate-400">Firma cliente</span>'}</div>
+          </div>
+        `;
+      }
+    }
+
+    function getDefaultClimaProLogoDataUrl() {
+      if (window._climaProHighResLogoCache) return window._climaProHighResLogoCache;
+      const size = 1024;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Squircle scuro con gradiente simile alla foto
+      const pad = 42;
+      const w = size - pad * 2;
+      const h = size - pad * 2;
+      const r = 215;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, w, h, r);
+      const bgGrad = ctx.createLinearGradient(pad, pad, size - pad, size - pad);
+      bgGrad.addColorStop(0, '#1e4366');
+      bgGrad.addColorStop(0.45, '#0e243a');
+      bgGrad.addColorStop(1, '#050d16');
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+
+      // Riflesso superiore morbido
+      const topSheen = ctx.createLinearGradient(0, pad, 0, pad + h * 0.45);
+      topSheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+      topSheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = topSheen;
+      ctx.fill();
+
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = 'rgba(148, 197, 233, 0.25)';
+      ctx.stroke();
+      ctx.clip();
+
+      // Bagliore freddo a sinistra
+      const coldGlow = ctx.createRadialGradient(315, 512, 20, 315, 512, 340);
+      coldGlow.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+      coldGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = coldGlow;
+      ctx.fillRect(0, 0, size, size);
+
+      // Bagliore caldo a destra
+      const warmGlow = ctx.createRadialGradient(695, 512, 20, 695, 512, 340);
+      warmGlow.addColorStop(0, 'rgba(251, 146, 60, 0.36)');
+      warmGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = warmGlow;
+      ctx.fillRect(0, 0, size, size);
+
+      // --- "C" GHIACCIATA CON FIOCCO DI NEVE (sinistra) ---
+      ctx.save();
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.72)';
+      ctx.shadowBlur = 36;
+
+      // Forma a C aperta a destra, simile alla foto
+      ctx.beginPath();
+      ctx.moveTo(506, 304);
+      ctx.bezierCurveTo(435, 304, 385, 318, 345, 348);
+      ctx.bezierCurveTo(260, 412, 242, 526, 282, 624);
+      ctx.bezierCurveTo(318, 706, 398, 738, 474, 738);
+      ctx.lineTo(474, 658);
+      ctx.bezierCurveTo(418, 658, 378, 626, 362, 574);
+      ctx.bezierCurveTo(346, 522, 358, 462, 398, 424);
+      ctx.bezierCurveTo(428, 395, 466, 388, 506, 388);
+      ctx.closePath();
+
+      const cGrad = ctx.createLinearGradient(250, 300, 510, 740);
+      cGrad.addColorStop(0, '#a5f3fc');
+      cGrad.addColorStop(0.45, '#38bdf8');
+      cGrad.addColorStop(1, '#0284c7');
+      ctx.fillStyle = cGrad;
+      ctx.fill();
+
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.85)';
+      ctx.stroke();
+
+      // Clip dentro la C per disegnare il fiocco di neve come nella foto
+      ctx.save();
+      ctx.clip();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(240, 249, 255, 0.65)';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      const scx = 342;
+      const scy = 516;
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3;
+        const len = 155;
+        const x2 = scx + Math.cos(ang) * len;
+        const y2 = scy + Math.sin(ang) * len;
+        ctx.beginPath();
+        ctx.moveTo(scx, scy);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        // Rami laterali del fiocco
+        const bx = scx + Math.cos(ang) * (len * 0.62);
+        const by = scy + Math.sin(ang) * (len * 0.62);
+        for (const side of [-1, 1]) {
+          const bAng = ang + side * (Math.PI / 4.5);
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(bAng) * 44, by + Math.sin(bAng) * 44);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+      ctx.restore();
+
+      // --- "P" A NASTRO ARANCIONE CON SPUNTA (destra) ---
+      ctx.save();
+      ctx.shadowColor = 'rgba(249, 115, 22, 0.75)';
+      ctx.shadowBlur = 38;
+
+      // Sagoma esterna a P arrotondata
+      ctx.beginPath();
+      ctx.moveTo(500, 534);
+      ctx.bezierCurveTo(500, 382, 560, 304, 682, 304);
+      ctx.bezierCurveTo(796, 304, 868, 368, 868, 462);
+      ctx.bezierCurveTo(868, 562, 792, 622, 678, 622);
+      ctx.lineTo(582, 622);
+      ctx.lineTo(582, 686);
+      ctx.bezierCurveTo(582, 728, 548, 744, 500, 744);
+      ctx.closePath();
+
+      const pGrad = ctx.createLinearGradient(500, 300, 870, 740);
+      pGrad.addColorStop(0, '#fde68a');
+      pGrad.addColorStop(0.35, '#fb923c');
+      pGrad.addColorStop(0.75, '#ea580c');
+      pGrad.addColorStop(1, '#9a3412');
+      ctx.fillStyle = pGrad;
+      ctx.fill();
+
+      // Ritaglio interno della P (a forma di D arrotondata)
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.moveTo(582, 382);
+      ctx.lineTo(676, 382);
+      ctx.bezierCurveTo(744, 382, 782, 414, 782, 462);
+      ctx.bezierCurveTo(782, 514, 740, 544, 674, 544);
+      ctx.lineTo(582, 544);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Riflesso a nastro sull'arco superiore della P
+      ctx.save();
+      ctx.clip();
+      const ribbonShine = ctx.createLinearGradient(520, 310, 840, 560);
+      ribbonShine.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+      ribbonShine.addColorStop(0.5, 'rgba(255, 255, 255, 0.08)');
+      ribbonShine.addColorStop(1, 'rgba(0, 0, 0, 0.22)');
+      ctx.fillStyle = ribbonShine;
+      ctx.fillRect(490, 295, 400, 460);
+      ctx.restore();
+
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = 'rgba(255, 237, 213, 0.65)';
+      ctx.stroke();
+      ctx.restore();
+
+      // Spunta (✓) dentro la P, con bordo scuro per contrasto come nella foto
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.strokeStyle = 'rgba(124, 45, 18, 0.55)';
+      ctx.lineWidth = 62;
+      ctx.beginPath();
+      ctx.moveTo(618, 468);
+      ctx.lineTo(668, 518);
+      ctx.lineTo(784, 396);
+      ctx.stroke();
+
+      const chkGrad = ctx.createLinearGradient(618, 395, 784, 520);
+      chkGrad.addColorStop(0, '#ffedd5');
+      chkGrad.addColorStop(0.55, '#fb923c');
+      chkGrad.addColorStop(1, '#fed7aa');
+      ctx.strokeStyle = chkGrad;
+      ctx.lineWidth = 36;
+      ctx.beginPath();
+      ctx.moveTo(618, 468);
+      ctx.lineTo(668, 518);
+      ctx.lineTo(784, 396);
+      ctx.stroke();
+      ctx.restore();
+
+      // Evidenziazione finale del contorno per renderlo più nitido
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.beginPath();
+      ctx.roundRect(pad + 6, pad + 6, w - 12, h - 12, Math.max(0, r - 6));
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.restore();
+
+      const dataUrl = canvas.toDataURL('image/png');
+      window._climaProHighResLogoCache = dataUrl;
+      return dataUrl;
+    }
+
+    function renderAppBranding() {
+      const b = window.state.appBranding || {};
+      const img = document.getElementById('appLogoImg');
+      const txt = document.getElementById('appLogoText');
+      const logoSrc = b.logoDataUrl || getDefaultClimaProLogoDataUrl();
+      if (img) {
+        img.src = logoSrc;
+        img.classList.remove('hidden');
+      }
+      if (txt) {
+        txt.textContent = b.logoText || 'CP';
+        txt.classList.add('hidden');
+      }
+    }
+
+    function renderQuotes() {
+      const q = (document.getElementById('quoteSearchInput')?.value || '').toLowerCase();
+      const list = document.getElementById('quotesList');
+      if (!list) return;
+      const items = (window.state.quotes || []).filter(i => !q || (i.code + i.client).toLowerCase().includes(q));
+      list.innerHTML = items.map(i => `<div class="py-3 flex justify-between items-center"><div><div class="font-bold text-sm">${i.code} — ${i.client}</div><div class="text-xs text-slate-500">${i.date || ''}</div></div><div class="flex gap-2 items-center"><span class="font-extrabold text-emerald-700 text-sm">€ ${Number(i.total || 0).toFixed(2)}</span><button data-id="${i.id}" class="del-q text-xs text-rose-600 font-semibold">Elimina</button></div></div>`).join('') || '<div class="py-4 text-xs text-slate-400">Nessun preventivo</div>';
+      list.querySelectorAll('.del-q').forEach(b => b.addEventListener('click', () => {
+        window.state.quotes = window.state.quotes.filter(x => x.id !== b.dataset.id);
+        saveState(); renderQuotes(); renderHome();
+      }));
     }
 
     function renderCatalog() {
       const list = document.getElementById('catalogList');
       if (!list) return;
-      list.innerHTML = (state.catalog || []).map(c => `
-        <div class="py-3 flex items-center justify-between gap-2">
-          <div class="font-bold text-sm text-slate-900">${c.name}</div>
-          <div class="flex items-center gap-3">
-            <span class="text-xs font-extrabold text-emerald-700">€ ${Number(c.price || 0).toFixed(2)}</span>
-            <button data-cid="${c.id}" class="del-cat-btn text-xs text-rose-600 hover:underline font-semibold">Elimina</button>
-          </div>
-        </div>
-      `).join('');
-      list.querySelectorAll('.del-cat-btn').forEach(b => b.addEventListener('click', () => {
-        state.catalog = state.catalog.filter(x => x.id !== b.dataset.cid);
-        saveState(); renderCatalog(); renderQuoteBuilder();
-      }));
+      list.innerHTML = (window.state.catalog || []).map(c => `<div class="py-3 flex justify-between"><span class="font-bold text-sm">${c.name}</span><span class="text-xs font-extrabold text-emerald-700">€ ${Number(c.price || 0).toFixed(2)}</span></div>`).join('');
     }
 
     function renderPlans() {
-      const grid = document.getElementById('plansGrid');
-      if (!grid) return;
-      if (!(state.plans || []).length) {
-        grid.innerHTML = '<div class="col-span-full text-center text-xs text-slate-400 py-4">Nessuna piantina caricata.</div>';
-        return;
-      }
-      grid.innerHTML = state.plans.map((p, i) => `
-        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50">
-          <img src="${p.src}" alt="${p.type}" class="w-full h-40 object-cover" />
-          <div class="p-3 flex items-center justify-between">
-            <span class="text-xs font-bold text-[#004b8d]">${p.type}</span>
-            <button data-plidx="${i}" class="del-plan-btn text-xs text-rose-600 font-semibold">Rimuovi</button>
-          </div>
-        </div>
-      `).join('');
-      grid.querySelectorAll('.del-plan-btn').forEach(b => b.addEventListener('click', () => {
-        state.plans.splice(Number(b.dataset.plidx), 1);
-        saveState(); renderPlans();
-      }));
+      const g = document.getElementById('plansGrid');
+      if (!g) return;
+      g.innerHTML = (window.state.plans || []).map(p => `<div class="rounded-2xl border overflow-hidden bg-slate-50"><img src="${p.src}" class="w-full h-36 object-cover" /><div class="p-2 text-xs font-bold text-[#004b8d]">${p.type}</div></div>`).join('');
     }
 
     function renderManuals() {
-      const list = document.getElementById('manualsList');
-      if (!list) return;
-      list.innerHTML = (state.manuals || []).map(m => `
-        <div class="py-3 flex items-center justify-between gap-2">
-          <a href="${m.url}" target="_blank" rel="noopener" class="font-bold text-sm text-[#004b8d] hover:underline">${m.title}</a>
-          <button data-mid="${m.id}" class="del-man-btn text-xs text-rose-600 font-semibold">Elimina</button>
-        </div>
-      `).join('');
-      list.querySelectorAll('.del-man-btn').forEach(b => b.addEventListener('click', () => {
-        state.manuals = state.manuals.filter(x => x.id !== b.dataset.mid);
-        saveState(); renderManuals();
-      }));
+      const l = document.getElementById('manualsList');
+      if (!l) return;
+      l.innerHTML = (window.state.manuals || []).map(m => `<div class="py-2"><a href="${m.url}" target="_blank" class="text-sm font-bold text-[#004b8d] hover:underline">${m.title}</a></div>`).join('');
     }
 
     function renderTools() {
-      const list = document.getElementById('toolsList');
-      if (!list) return;
-      list.innerHTML = (state.tools || []).map(t => `
-        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
-            <input type="checkbox" data-tid="${t.id}" class="toggle-tool-chk rounded" ${t.checked ? 'checked' : ''} />
-            <span class="${t.checked ? 'line-through text-slate-400' : 'text-slate-800'}">${t.name}</span>
-          </label>
-          <button data-tid="${t.id}" class="del-tool-btn text-xs text-rose-600 font-semibold">✕</button>
-        </div>
-      `).join('');
-      list.querySelectorAll('.toggle-tool-chk').forEach(c => c.addEventListener('change', () => {
-        const it = state.tools.find(x => x.id === c.dataset.tid);
-        if (it) { it.checked = c.checked; saveState(); renderTools(); }
-      }));
-      list.querySelectorAll('.del-tool-btn').forEach(b => b.addEventListener('click', () => {
-        state.tools = state.tools.filter(x => x.id !== b.dataset.tid);
+      const l = document.getElementById('toolsList');
+      if (!l) return;
+      l.innerHTML = (window.state.tools || []).map(t => `<div class="flex justify-between bg-slate-50 border rounded-xl px-3 py-2 text-sm"><span>${t.name}</span><button data-id="${t.id}" class="del-t text-xs text-rose-600 font-bold">✕</button></div>`).join('');
+      l.querySelectorAll('.del-t').forEach(b => b.addEventListener('click', () => {
+        window.state.tools = window.state.tools.filter(x => x.id !== b.dataset.id);
         saveState(); renderTools();
       }));
     }
 
-    function renderAppBranding() {
-      const img = document.getElementById('appLogoImg');
-      const txt = document.getElementById('appLogoText');
-      if (state.appBranding.logoDataUrl) {
-        img.src = state.appBranding.logoDataUrl;
-        img.classList.remove('hidden');
-        txt.classList.add('hidden');
-      } else {
-        img.classList.add('hidden');
-        txt.textContent = state.appBranding.logoText || 'CP';
-        txt.classList.remove('hidden');
-      }
-    }
-
     function renderAgenda() {
-      const filterEl = document.getElementById('agendaTechFilter');
-      const techSel = document.getElementById('agendaTechSelect');
-      const currentFilter = filterEl?.value || 'ALL';
-      const techNames = state.users.map(u => u.name);
-      if (filterEl) {
-        filterEl.innerHTML = `<option value="ALL">Tutti i tecnici</option><option value="">Non assegnati</option>` +
-          techNames.map(n => `<option value="${n}">${n}</option>`).join('');
-        filterEl.value = currentFilter;
-      }
-      if (techSel) {
-        techSel.innerHTML = `<option value="">-- Non assegnato --</option>` +
-          techNames.map(n => `<option value="${n}">${n}</option>`).join('');
-      }
-      const list = document.getElementById('agendaList');
-      if (!list) return;
-      const items = state.agenda.filter(a => currentFilter === 'ALL' ? true : (a.tech || '') === currentFilter);
-      if (!items.length) {
-        list.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-400">Nessun appuntamento trovato</div>';
-        return;
-      }
-      list.innerHTML = items.map(a => `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-bold text-slate-900 text-sm">${a.title}</div>
-              <div class="text-xs text-slate-500">${a.date || 'Senza data'}</div>
-            </div>
-            <button data-aid="${a.id}" class="del-agenda-btn text-xs text-rose-600 hover:underline font-semibold">Elimina</button>
-          </div>
-          <div class="text-xs flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-800 font-semibold">👷 ${a.tech || 'Non assegnato'}</span>
-            ${a.quote ? `<span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 font-semibold">📄 ${a.quote}</span>` : ''}
-            ${a.plan ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 font-semibold">🗺 ${a.plan}</span>` : ''}
-          </div>
-          ${a.tools ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2"><strong>Attrezzi:</strong> ${a.tools}</div>` : ''}
-        </div>
-      `).join('');
-      list.querySelectorAll('.del-agenda-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          state.agenda = state.agenda.filter(x => x.id !== b.dataset.aid);
-          saveState(); renderAgenda();
-        });
-      });
+      const users = window.state.users || [];
+      const f = document.getElementById('agendaTechFilter');
+      const s = document.getElementById('agendaTechSelect');
+      if (f) f.innerHTML = '<option value="ALL">Tutti</option>' + users.map(u => `<option value="${u.name}">${u.name}</option>`).join('');
+      if (s) s.innerHTML = '<option value="">-- Tecnico --</option>' + users.map(u => `<option value="${u.name}">${u.name}</option>`).join('');
+      const filterVal = f?.value || 'ALL';
+      const items = (window.state.agenda || []).filter(a => filterVal === 'ALL' || a.tech === filterVal);
+      document.getElementById('agendaList').innerHTML = items.map(a => `<div class="bg-white rounded-2xl border p-4 space-y-1"><div class="font-bold text-sm">${a.title}</div><div class="text-xs text-slate-500">${a.date || ''} · ${a.tech || 'Non assegnato'}</div></div>`).join('') || '<div class="text-xs text-slate-400">Nessun appuntamento</div>';
     }
 
     function renderReportPhotos() {
-      const grid = document.getElementById('reportPhotosGrid');
-      if (!grid) return;
-      if (!state.reportPhotos.length) {
-        grid.innerHTML = '<div class="col-span-full text-center text-xs text-slate-400 py-4">Nessuna foto allegata al rapporto.</div>';
-        return;
-      }
-      grid.innerHTML = state.reportPhotos.map((src, i) => `
-        <div class="relative group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 aspect-square">
-          <img src="${src}" alt="Foto ${i + 1}" class="w-full h-full object-cover" />
-          <button data-pidx="${i}" class="del-photo-btn absolute top-2 right-2 px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold shadow">✕</button>
-        </div>
-      `).join('');
-      grid.querySelectorAll('.del-photo-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          state.reportPhotos.splice(Number(b.dataset.pidx), 1);
-          saveState(); renderReportPhotos();
-        });
-      });
+      document.getElementById('reportPhotosGrid').innerHTML = (window.state.reportPhotos || []).map(src => `<img src="${src}" class="w-full h-32 object-cover rounded-xl border" />`).join('');
     }
 
     function renderUsers() {
-      const list = document.getElementById('usersList');
-      if (!list) return;
-      list.innerHTML = state.users.map(u => `
-        <div class="py-3 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="font-bold text-sm text-slate-900">${u.name}</div>
-            <div class="text-xs text-slate-500">${u.email || ''}</div>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 text-xs font-bold">${u.role}</span>
-            <button data-uid="${u.id}" class="del-user-btn text-xs text-rose-600 hover:underline font-semibold">Rimuovi</button>
-          </div>
-        </div>
-      `).join('');
-      list.querySelectorAll('.del-user-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          if (state.users.length <= 1) { showToast('Deve restare almeno un account.'); return; }
-          state.users = state.users.filter(x => x.id !== b.dataset.uid);
-          saveState(); renderUsers(); renderAgenda(); renderAccountSection();
-        });
-      });
-    }
-
-    function checkWarehouseLowStock(item) {
-      if (item.qty < 5) {
-        addNotification('Avviso disponibilità magazzino', `L'articolo "${item.name}" (${item.code}) è sotto i 5 pezzi (rimasti: ${item.qty}).`);
-      }
+      document.getElementById('usersList').innerHTML = (window.state.users || []).map(u => `<div class="py-3 flex justify-between"><div><div class="font-bold text-sm">${u.name}</div><div class="text-xs text-slate-500">${u.email || ''}</div></div><span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 text-xs font-bold">${u.role}</span></div>`).join('');
     }
 
     function renderWarehouse() {
       const q = (document.getElementById('whSearchInput')?.value || '').toLowerCase();
-      const filter = document.getElementById('whStockFilter')?.value || 'all';
+      const flt = document.getElementById('whStockFilter')?.value || 'all';
+      const items = (window.state.warehouse || []).filter(i => (i.name + i.code).toLowerCase().includes(q) && (flt === 'all' || (flt === 'low' ? i.qty < 5 : i.qty >= 5)));
       const list = document.getElementById('warehouseList');
-      if (!list) return;
-      const items = state.warehouse.filter(it => {
-        const matchQ = it.name.toLowerCase().includes(q) || it.code.toLowerCase().includes(q);
-        const matchF = filter === 'all' ? true : filter === 'low' ? it.qty < 5 : it.qty >= 5;
-        return matchQ && matchF;
-      });
-      list.innerHTML = items.map(it => `
-        <div class="border ${it.qty < 5 ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200 bg-slate-50/60'} rounded-2xl p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-[11px] font-mono font-bold text-[#004b8d]">${it.code}</div>
-              <div class="font-bold text-sm text-slate-900">${it.name}</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${it.qty < 5 ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}">${it.qty} pz</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button data-wid="${it.id}" class="wh-minus-btn flex-1 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-sm">−</button>
-            <button data-wid="${it.id}" class="wh-plus-btn flex-1 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-sm">+</button>
-            <button data-wcode="${it.code}" data-wname="${it.name}" class="wh-qr-btn px-3 py-1.5 rounded-xl bg-[#004b8d] text-white text-xs font-bold">QR</button>
-          </div>
-        </div>
-      `).join('');
-      list.querySelectorAll('.wh-minus-btn').forEach(b => b.addEventListener('click', () => {
-        const it = state.warehouse.find(x => x.id === b.dataset.wid);
-        if (!it || it.qty <= 0) return;
-        it.qty -= 1; saveState(); checkWarehouseLowStock(it); renderWarehouse();
-      }));
-      list.querySelectorAll('.wh-plus-btn').forEach(b => b.addEventListener('click', () => {
-        const it = state.warehouse.find(x => x.id === b.dataset.wid);
-        if (!it) return;
-        it.qty += 1; saveState(); renderWarehouse();
-      }));
-      list.querySelectorAll('.wh-qr-btn').forEach(b => b.addEventListener('click', () => {
-        const url = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(b.dataset.wcode)}`;
-        document.getElementById('whQrTitle').textContent = b.dataset.wname;
+      list.innerHTML = items.map(i => `<div class="border rounded-2xl p-4 space-y-2 ${i.qty < 5 ? 'border-rose-300 bg-rose-50/40' : 'bg-slate-50'}"><div class="flex justify-between"><div><div class="text-xs font-mono font-bold text-[#004b8d]">${i.code}</div><div class="font-bold text-sm">${i.name}</div></div><span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${i.qty < 5 ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}">${i.qty} pz</span></div><div class="flex gap-1.5"><button data-id="${i.id}" class="wh-m flex-1 py-1 rounded-lg bg-white border font-bold">−</button><button data-id="${i.id}" class="wh-p flex-1 py-1 rounded-lg bg-white border font-bold">+</button><button data-code="${i.code}" data-name="${i.name}" class="wh-qr px-3 py-1 rounded-lg bg-[#004b8d] text-white text-xs font-bold">QR</button></div></div>`).join('');
+      list.querySelectorAll('.wh-m').forEach(b => b.addEventListener('click', () => { const it = window.state.warehouse.find(x => x.id === b.dataset.id); if (it && it.qty > 0) { it.qty--; if (it.qty < 5) window.state.notifications.unshift({ id: 'n' + Date.now(), title: 'Scorta bassa', body: `${it.name}: ${it.qty} pz`, unread: true }); saveState(); renderWarehouse(); renderNotifications(); renderHome(); } }));
+      list.querySelectorAll('.wh-p').forEach(b => b.addEventListener('click', () => { const it = window.state.warehouse.find(x => x.id === b.dataset.id); if (it) { it.qty++; saveState(); renderWarehouse(); renderHome(); } }));
+      list.querySelectorAll('.wh-qr').forEach(b => b.addEventListener('click', () => {
+        const url = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(b.dataset.code)}`;
+        document.getElementById('whQrTitle').textContent = b.dataset.name;
         document.getElementById('whQrImg').src = url;
         document.getElementById('whQrDownloadLink').href = url;
         document.getElementById('whQrModal').classList.remove('hidden');
       }));
     }
 
-    function updateTechBadgePreview(u) {
-      const color = state.appBranding?.badgeColor || '#004b8d';
-      const header = document.getElementById('badgeHeaderBg');
-      if (header) header.style.backgroundColor = color;
-      const bgImg = document.getElementById('badgeBgDesignImg');
-      if (bgImg) {
-        const bgUrl = state.appBranding?.badgeDesignDataUrl || '';
-        if (bgUrl) { bgImg.src = bgUrl; bgImg.classList.remove('hidden'); }
-        else { bgImg.src = ''; bgImg.classList.add('hidden'); }
-      }
-      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setTxt('badgeNameLabel', u?.name || 'Nome Tecnico');
-      setTxt('badgeRoleLabel', u?.role || 'Tecnico');
-      setTxt('badgePhoneLabel', u?.phone || '');
-      setTxt('badgeCodeLabel', u?.code || 'TEC-001');
-      setTxt('badgeFgasLabel', u?.fgas || '—');
-      const pImg = document.getElementById('badgePhotoImg');
-      const pFb = document.getElementById('badgePhotoFallback');
-      if (u?.photo) {
-        pImg.src = u.photo; pImg.classList.remove('hidden'); pFb.classList.add('hidden');
-      } else {
-        pImg.classList.add('hidden'); pFb.textContent = (u?.name || 'T').charAt(0).toUpperCase(); pFb.classList.remove('hidden');
-      }
-    }
-
     function renderAccountSection() {
+      const users = window.state.users || [];
+      if (!selectedAccountId || !users.some(u => u.id === selectedAccountId)) selectedAccountId = users[0]?.id || null;
       const sel = document.getElementById('accountSelect');
-      if (!sel) return;
-      if (!selectedAccountId || !state.users.some(u => u.id === selectedAccountId)) {
-        selectedAccountId = state.users[0]?.id || null;
-      }
-      sel.innerHTML = state.users.map(u => `<option value="${u.id}">${u.name} (${u.role})</option>`).join('');
-      sel.value = selectedAccountId || '';
-      const u = state.users.find(x => x.id === selectedAccountId) || state.users[0];
+      if (sel) { sel.innerHTML = users.map(u => `<option value="${u.id}">${u.name}</option>`).join(''); sel.value = selectedAccountId || ''; }
+      const u = users.find(x => x.id === selectedAccountId) || users[0];
       if (!u) return;
       document.getElementById('accName').value = u.name || '';
       document.getElementById('accRole').value = u.role || '';
@@ -1744,439 +1071,185 @@
       document.getElementById('accEmail').value = u.email || '';
       document.getElementById('accCode').value = u.code || '';
       document.getElementById('accFgas').value = u.fgas || '';
-      updateTechBadgePreview(u);
+      document.getElementById('badgeNameLabel').textContent = u.name || 'Tecnico';
+      document.getElementById('badgeRoleLabel').textContent = u.role || 'Tecnico';
+      document.getElementById('badgePhoneLabel').textContent = u.phone || '';
+      document.getElementById('badgeCodeLabel').textContent = u.code || 'TEC-001';
+      document.getElementById('badgeFgasLabel').textContent = u.fgas || '—';
+      document.getElementById('badgeHeaderBg').style.backgroundColor = window.state.appBranding.badgeColor || '#004b8d';
     }
 
-    function openWhActionModal(code) {
-      pendingScanCode = code.trim().toUpperCase();
-      pendingScanOp = 'add';
-      document.getElementById('whActionCodeLabel').textContent = `Codice: ${pendingScanCode}`;
-      document.getElementById('whActionQtyInput').value = '1';
-      document.getElementById('whActionModal').classList.remove('hidden');
+    function refreshAllUI() {
+      applyAppThemeColor(window.state.colors?.theme || '#004b8d');
+      renderAppBranding(); renderNotifications(); renderHome(); computeBtu();
+      renderQuoteBuilder(); renderQuotes(); renderCatalog(); renderPlans();
+      renderManuals(); renderTools(); renderAgenda(); renderReportPhotos();
+      renderUsers(); renderWarehouse(); renderAccountSection();
+    }
+
+    function bindNavigationTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+        const key = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.className = b.dataset.tab === key
+          ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-[#004b8d] transition'
+          : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 transition');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + key)?.classList.remove('hidden');
+      }));
+      document.querySelectorAll('.home-jump-btn').forEach(btn => btn.addEventListener('click', () => document.querySelector(`.tab-btn[data-tab="${btn.dataset.jump}"]`)?.click()));
+    }
+
+    function bindThemeControls() {
+      const ti = document.getElementById('appThemeColorInput');
+      if (ti) { ti.value = window.state.colors?.theme || '#004b8d'; ti.addEventListener('input', () => { window.state.colors.theme = ti.value; applyAppThemeColor(ti.value); setupPwaManifestAndIcons(); }); }
+      document.getElementById('saveColorsBtn')?.addEventListener('click', () => { saveState(); setupPwaManifestAndIcons(); showToast('Colori salvati'); });
+    }
+
+    function setupPwaManifestAndIcons() {
+      try {
+        const b = window.state.appBranding || {};
+        const color = window.state.colors?.theme || '#004b8d';
+        const iconUrl = b.logoDataUrl || getDefaultClimaProLogoDataUrl();
+        const iconType = iconUrl.startsWith('data:image/png') ? 'image/png' : 'image/svg+xml';
+        const apple = document.getElementById('appleTouchIconLink');
+        if (apple) apple.href = iconUrl;
+        const manifest = {
+          name: 'ClimaPro',
+          short_name: 'ClimaPro',
+          start_url: './',
+          display: 'standalone',
+          theme_color: color,
+          background_color: '#0f2942',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: iconType, purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: iconType, purpose: 'any maskable' },
+            { src: iconUrl, sizes: '1024x1024', type: iconType, purpose: 'any maskable' }
+          ]
+        };
+        const link = document.getElementById('pwaManifestLink');
+        if (link) {
+          if (link.dataset.blob) URL.revokeObjectURL(link.dataset.blob);
+          const u = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+          link.dataset.blob = u;
+          link.href = u;
+        }
+      } catch {}
+    }
+
+    function bindPwaInstall() {
+      const btn = document.getElementById('installAppBtn');
+      const modal = document.getElementById('installGuideModal');
+      const confirmBtn = document.getElementById('confirmInstallPromptBtn');
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPwaPrompt = e; confirmBtn?.classList.remove('hidden'); });
+      btn?.addEventListener('click', () => modal?.classList.remove('hidden'));
+      confirmBtn?.addEventListener('click', async () => { if (!deferredPwaPrompt) return; deferredPwaPrompt.prompt(); await deferredPwaPrompt.userChoice.catch(() => {}); deferredPwaPrompt = null; confirmBtn.classList.add('hidden'); modal?.classList.add('hidden'); });
+      document.getElementById('closeInstallGuideBtn')?.addEventListener('click', () => modal?.classList.add('hidden'));
+      document.getElementById('closeInstallGuideFooterBtn')?.addEventListener('click', () => modal?.classList.add('hidden'));
     }
 
     function bindAll() {
-      // Sezioni 1-6 e 9
+      bindNavigationTabs(); bindThemeControls(); bindPwaInstall();
       document.getElementById('calcBtuBtn')?.addEventListener('click', computeBtu);
-      document.getElementById('addQuoteItemRowBtn')?.addEventListener('click', () => {
-        quoteBuilderItems.push({ desc: '', qty: 1, price: 0 });
-        renderQuoteBuilder();
-      });
-      document.getElementById('importCatalogItemBtn')?.addEventListener('click', () => {
-        const cid = document.getElementById('quoteCatalogSelect')?.value;
-        const found = (state.catalog || []).find(c => c.id === cid);
-        if (!found) return showToast('Seleziona una voce dal Listino');
-        quoteBuilderItems.push({ desc: found.name, qty: 1, price: Number(found.price || 0) });
-        renderQuoteBuilder();
-        showToast('Voce importata dal Listino');
-      });
-      document.getElementById('quoteVatRate')?.addEventListener('change', computeQuoteBuilderTotals);
-      document.getElementById('quoteLayoutStyle')?.addEventListener('change', computeQuoteBuilderTotals);
-      ['quoteCode', 'quoteClient', 'quoteDate', 'quoteNotes'].forEach(id => {
-        document.getElementById(id)?.addEventListener('input', computeQuoteBuilderTotals);
-      });
-      document.getElementById('quoteSearchInput')?.addEventListener('input', renderQuotes);
-      document.getElementById('clearQuoteBuilderBtn')?.addEventListener('click', () => {
-        document.getElementById('quoteCode').value = '';
-        document.getElementById('quoteClient').value = '';
-        document.getElementById('quoteDate').value = '';
-        document.getElementById('quoteNotes').value = '';
-        quoteBuilderItems = [{ desc: '', qty: 1, price: 0 }];
-        if (window._clearQuoteSignatureCanvas) window._clearQuoteSignatureCanvas();
-        renderQuoteBuilder();
-      });
+      document.getElementById('notifBellBtn')?.addEventListener('click', e => { e.stopPropagation(); document.getElementById('notifPanel')?.classList.toggle('hidden'); });
+      document.getElementById('notifMarkAllBtn')?.addEventListener('click', () => { window.state.notifications.forEach(n => n.unread = false); saveState(); renderNotifications(); });
+      document.getElementById('notifClearBtn')?.addEventListener('click', () => { window.state.notifications = []; saveState(); renderNotifications(); });
+      document.getElementById('addQuoteItemRowBtn')?.addEventListener('click', () => { quoteBuilderItems.push({ desc: '', qty: 1, price: 0 }); renderQuoteBuilder(); });
+      document.getElementById('importCatalogItemBtn')?.addEventListener('click', () => { const c = window.state.catalog.find(x => x.id === document.getElementById('quoteCatalogSelect').value); if (c) { quoteBuilderItems.push({ desc: c.name, qty: 1, price: Number(c.price || 0) }); renderQuoteBuilder(); } });
+      document.getElementById('quoteVatRate')?.addEventListener('change', renderQuotesTotals);
+      ['quoteCode', 'quoteClient', 'quoteDate'].forEach(id => document.getElementById(id)?.addEventListener('input', renderQuotesTotals));
+      document.getElementById('clearQuoteBuilderBtn')?.addEventListener('click', () => { quoteBuilderItems = [{ desc: '', qty: 1, price: 0 }]; quoteSignatureDataUrl = ''; renderQuoteBuilder(); });
       document.getElementById('printQuoteBuilderBtn')?.addEventListener('click', () => window.print());
       document.getElementById('printQuoteSheetBtn')?.addEventListener('click', () => window.print());
       document.getElementById('addQuoteBtn')?.addEventListener('click', () => {
         const code = document.getElementById('quoteCode').value.trim();
         const client = document.getElementById('quoteClient').value.trim();
-        const date = document.getElementById('quoteDate').value;
-        const notes = document.getElementById('quoteNotes').value.trim();
         if (!code || !client) return showToast('Inserisci codice e cliente');
-        const totals = computeQuoteBuilderTotals();
-        const cleanItems = quoteBuilderItems.filter(r => String(r.desc || '').trim() || Number(r.price || 0) > 0);
-        state.quotes = state.quotes || [];
-        state.quotes.unshift({
-          id: 'q' + Date.now(),
-          code,
-          client,
-          date,
-          notes,
-          vatRate: totals.vatRate,
-          subtotal: totals.subtotal,
-          total: totals.total,
-          signature: quoteSignatureDataUrl,
-          items: cleanItems
-        });
-        saveState(); renderQuotes(); showToast('Preventivo salvato nello storico');
+        const total = quoteBuilderItems.reduce((s, r) => s + Number(r.qty || 0) * Number(r.price || 0), 0) * (1 + Number(document.getElementById('quoteVatRate').value || 0) / 100);
+        window.state.quotes.unshift({ id: 'q' + Date.now(), code, client, date: document.getElementById('quoteDate').value, total });
+        saveState(); renderQuotes(); renderHome(); showToast('Preventivo salvato');
       });
-      document.getElementById('addCatBtn')?.addEventListener('click', () => {
-        const name = document.getElementById('catName').value.trim();
-        const price = Number(document.getElementById('catPrice').value || 0);
-        if (!name) return showToast('Inserisci la descrizione');
-        state.catalog = state.catalog || [];
-        state.catalog.unshift({ id: 'c' + Date.now(), name, price });
-        document.getElementById('catName').value = '';
-        saveState(); renderCatalog(); renderQuoteBuilder(); showToast('Voce aggiunta');
-      });
-      document.getElementById('planFileInput')?.addEventListener('change', (e) => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const type = document.getElementById('planTypeSelect').value || 'Clima';
-        const r = new FileReader();
-        r.onload = () => {
-          state.plans = state.plans || [];
-          state.plans.unshift({ type, src: String(r.result || '') });
-          saveState(); renderPlans(); showToast('Piantina caricata');
-        };
-        r.readAsDataURL(f);
-        e.target.value = '';
-      });
-      document.getElementById('addManBtn')?.addEventListener('click', () => {
-        const title = document.getElementById('manTitle').value.trim();
-        const url = document.getElementById('manUrl').value.trim();
-        if (!title || !url) return showToast('Inserisci titolo e URL');
-        state.manuals = state.manuals || [];
-        state.manuals.unshift({ id: 'm' + Date.now(), title, url });
-        document.getElementById('manTitle').value = '';
-        document.getElementById('manUrl').value = '';
-        saveState(); renderManuals(); showToast('Manuale aggiunto');
-      });
-      document.getElementById('addToolBtn')?.addEventListener('click', () => {
-        const name = document.getElementById('toolNameInput').value.trim();
-        if (!name) return;
-        state.tools = state.tools || [];
-        state.tools.unshift({ id: 't' + Date.now(), name, checked: false });
-        document.getElementById('toolNameInput').value = '';
-        saveState(); renderTools();
-      });
-      document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'clima_pro_backup.json';
-        a.click();
-        showToast('Backup esportato');
-      });
-      document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          try {
-            const parsed = JSON.parse(String(r.result || '{}'));
-            state = Object.assign(state, parsed);
-            saveState();
-            window.onload();
-            showToast('Backup ripristinato');
-          } catch {
-            showToast('File JSON non valido');
-          }
-        };
-        r.readAsText(f);
-        e.target.value = '';
-      });
-
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
-      });
-      document.querySelectorAll('.home-jump-btn').forEach(btn => {
-        btn.addEventListener('click', () => activateTab(btn.dataset.jump));
-      });
-
-      // Notifiche
-      document.getElementById('notifBellBtn')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        document.getElementById('notifPanel')?.classList.toggle('hidden');
-      });
-      document.addEventListener('click', (e) => {
-        const panel = document.getElementById('notifPanel');
-        if (panel && !panel.contains(e.target) && e.target.id !== 'notifBellBtn') panel.classList.add('hidden');
-      });
-      document.getElementById('notifMarkAllBtn')?.addEventListener('click', () => {
-        state.notifications.forEach(n => n.unread = false); saveState(); renderNotifications();
-      });
-      document.getElementById('notifClearBtn')?.addEventListener('click', () => {
-        state.notifications = []; saveState(); renderNotifications();
-      });
-
-      // Agenda
+      document.getElementById('quoteSearchInput')?.addEventListener('input', renderQuotes);
+      document.getElementById('addCatBtn')?.addEventListener('click', () => { const name = document.getElementById('catName').value.trim(); if (!name) return; window.state.catalog.unshift({ id: 'c' + Date.now(), name, price: Number(document.getElementById('catPrice').value || 0) }); saveState(); renderCatalog(); renderQuoteBuilder(); });
+      document.getElementById('addManBtn')?.addEventListener('click', () => { const title = document.getElementById('manTitle').value.trim(), url = document.getElementById('manUrl').value.trim(); if (!title || !url) return; window.state.manuals.unshift({ id: 'm' + Date.now(), title, url }); saveState(); renderManuals(); });
+      document.getElementById('addToolBtn')?.addEventListener('click', () => { const name = document.getElementById('toolNameInput').value.trim(); if (!name) return; window.state.tools.unshift({ id: 't' + Date.now(), name }); document.getElementById('toolNameInput').value = ''; saveState(); renderTools(); });
+      document.getElementById('addAgendaBtn')?.addEventListener('click', () => { const title = document.getElementById('agendaTitle').value.trim(); if (!title) return; window.state.agenda.unshift({ id: 'a' + Date.now(), title, date: document.getElementById('agendaDate').value, tech: document.getElementById('agendaTechSelect').value }); saveState(); renderAgenda(); renderHome(); });
       document.getElementById('agendaTechFilter')?.addEventListener('change', renderAgenda);
-      document.getElementById('addAgendaBtn')?.addEventListener('click', () => {
-        const title = document.getElementById('agendaTitle').value.trim();
-        if (!title) return showToast('Inserisci un titolo');
-        state.agenda.unshift({
-          id: 'a' + Date.now(),
-          title,
-          date: document.getElementById('agendaDate').value,
-          tech: document.getElementById('agendaTechSelect').value,
-          quote: document.getElementById('agendaQuote').value.trim(),
-          plan: document.getElementById('agendaPlan').value,
-          tools: document.getElementById('agendaTools').value.trim()
-        });
-        document.getElementById('agendaTitle').value = '';
-        saveState(); renderAgenda(); showToast('Appuntamento aggiunto');
-      });
-
-      // Foto Rapporto
-      document.getElementById('reportPhotoFileInput')?.addEventListener('change', (e) => {
-        Array.from(e.target.files || []).forEach(file => {
-          const r = new FileReader();
-          r.onload = () => { state.reportPhotos.push(String(r.result || '')); saveState(); renderReportPhotos(); };
-          r.readAsDataURL(file);
-        });
-        e.target.value = '';
-      });
-      document.getElementById('addReportPhotoUrlBtn')?.addEventListener('click', () => {
-        const url = document.getElementById('reportPhotoUrlInput').value.trim();
-        if (!url) return;
-        state.reportPhotos.push(url);
-        document.getElementById('reportPhotoUrlInput').value = '';
-        saveState(); renderReportPhotos();
-      });
-
-      // Utenti
-      document.getElementById('addUserBtn')?.addEventListener('click', () => {
-        const name = document.getElementById('newUserName').value.trim();
-        if (!name) return showToast('Inserisci il nome');
-        state.users.push({
-          id: 'u' + Date.now(),
-          name,
-          email: document.getElementById('newUserEmail').value.trim(),
-          role: document.getElementById('newUserRole').value,
-          phone: '', code: 'TEC-' + Math.floor(100 + Math.random() * 899), fgas: '', photo: ''
-        });
-        document.getElementById('newUserName').value = '';
-        saveState(); renderUsers(); renderAgenda(); renderAccountSection(); showToast('Utente aggiunto');
-      });
-
-      // Magazzino
-      document.getElementById('addWhItemBtn')?.addEventListener('click', () => {
-        const code = document.getElementById('whCodeInput').value.trim().toUpperCase();
-        const name = document.getElementById('whNameInput').value.trim();
-        const qty = Number(document.getElementById('whQtyInput').value || 0);
-        if (!code || !name) return showToast('Inserisci codice e nome articolo');
-        const ex = state.warehouse.find(x => x.code === code);
-        if (ex) { ex.qty += qty; checkWarehouseLowStock(ex); }
-        else { const it = { id: 'w' + Date.now(), code, name, qty }; state.warehouse.unshift(it); checkWarehouseLowStock(it); }
-        document.getElementById('whCodeInput').value = '';
-        document.getElementById('whNameInput').value = '';
-        saveState(); renderWarehouse(); showToast('Magazzino aggiornato');
-      });
+      document.getElementById('reportPhotoFileInput')?.addEventListener('change', e => { Array.from(e.target.files || []).forEach(f => { const r = new FileReader(); r.onload = () => { window.state.reportPhotos.push(String(r.result || '')); saveState(); renderReportPhotos(); }; r.readAsDataURL(f); }); });
+      document.getElementById('addReportPhotoUrlBtn')?.addEventListener('click', () => { const u = document.getElementById('reportPhotoUrlInput').value.trim(); if (!u) return; window.state.reportPhotos.push(u); saveState(); renderReportPhotos(); });
+      document.getElementById('addUserBtn')?.addEventListener('click', () => { const name = document.getElementById('newUserName').value.trim(); if (!name) return; window.state.users.push({ id: 'u' + Date.now(), name, email: document.getElementById('newUserEmail').value.trim(), role: document.getElementById('newUserRole').value }); saveState(); renderUsers(); renderAgenda(); renderAccountSection(); renderHome(); });
+      document.getElementById('addWhItemBtn')?.addEventListener('click', () => { const code = document.getElementById('whCodeInput').value.trim().toUpperCase(), name = document.getElementById('whNameInput').value.trim(), qty = Number(document.getElementById('whQtyInput').value || 0); if (!code || !name) return; window.state.warehouse.unshift({ id: 'w' + Date.now(), code, name, qty }); saveState(); renderWarehouse(); renderHome(); });
       document.getElementById('whSearchInput')?.addEventListener('input', renderWarehouse);
       document.getElementById('whStockFilter')?.addEventListener('change', renderWarehouse);
       document.getElementById('closeWhQrModalBtn')?.addEventListener('click', () => document.getElementById('whQrModal').classList.add('hidden'));
-      document.getElementById('whQrPrintBtn')?.addEventListener('click', () => window.print());
-
-      // Lettore + Menù Volante
-      document.getElementById('openScannerBtn')?.addEventListener('click', async () => {
-        document.getElementById('scannerModal').classList.remove('hidden');
-        try {
-          scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-          document.getElementById('scannerVideo').srcObject = scannerStream;
-        } catch {
-          document.getElementById('scannerStatus').textContent = 'Fotocamera non disponibile: usa il campo codice qui sotto.';
-        }
-      });
-      document.getElementById('closeScannerBtn')?.addEventListener('click', () => {
-        if (scannerStream) { scannerStream.getTracks().forEach(t => t.stop()); scannerStream = null; }
-        document.getElementById('scannerModal').classList.add('hidden');
-      });
-      document.getElementById('manualScanTriggerBtn')?.addEventListener('click', () => {
-        const code = document.getElementById('manualScanCodeInput').value.trim();
-        if (!code) return;
-        document.getElementById('scannerModal').classList.add('hidden');
-        openWhActionModal(code);
-      });
-      document.getElementById('whOpAddBtn')?.addEventListener('click', () => { pendingScanOp = 'add'; });
-      document.getElementById('whOpSubBtn')?.addEventListener('click', () => { pendingScanOp = 'sub'; });
-      document.getElementById('whActionMinusBtn')?.addEventListener('click', () => {
-        const el = document.getElementById('whActionQtyInput');
-        el.value = String(Math.max(1, Number(el.value || 1) - 1));
-      });
-      document.getElementById('whActionPlusBtn')?.addEventListener('click', () => {
-        const el = document.getElementById('whActionQtyInput');
-        el.value = String(Number(el.value || 1) + 1);
-      });
-      document.getElementById('whActionCancelBtn')?.addEventListener('click', () => document.getElementById('whActionModal').classList.add('hidden'));
-      document.getElementById('whActionConfirmBtn')?.addEventListener('click', () => {
-        const qty = Math.max(1, Number(document.getElementById('whActionQtyInput').value || 1));
-        let it = state.warehouse.find(x => x.code === pendingScanCode);
-        if (!it) {
-          it = { id: 'w' + Date.now(), code: pendingScanCode, name: pendingScanCode, qty: pendingScanOp === 'add' ? qty : 0 };
-          state.warehouse.unshift(it);
-        } else {
-          it.qty = pendingScanOp === 'add' ? it.qty + qty : Math.max(0, it.qty - qty);
-        }
-        checkWarehouseLowStock(it);
-        saveState(); renderWarehouse();
-        document.getElementById('whActionModal').classList.add('hidden');
-        showToast('Quantità aggiornata');
-      });
-
-      // Account & Cartellino
-      document.getElementById('accountSelect')?.addEventListener('change', (e) => {
-        selectedAccountId = e.target.value; renderAccountSection();
-      });
-      document.getElementById('saveAccountBtn')?.addEventListener('click', () => {
-        const u = state.users.find(x => x.id === selectedAccountId);
-        if (!u) return;
-        u.name = document.getElementById('accName').value.trim() || u.name;
-        u.role = document.getElementById('accRole').value.trim() || u.role;
-        u.phone = document.getElementById('accPhone').value.trim();
-        u.email = document.getElementById('accEmail').value.trim();
-        u.code = document.getElementById('accCode').value.trim();
-        u.fgas = document.getElementById('accFgas').value.trim();
-        saveState(); renderUsers(); renderAgenda(); updateTechBadgePreview(u); showToast('Dati account salvati');
-      });
-      document.getElementById('accPhotoFileInput')?.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const u = state.users.find(x => x.id === selectedAccountId);
-          if (u) { u.photo = String(r.result || ''); saveState(); updateTechBadgePreview(u); }
-        };
-        r.readAsDataURL(file);
-        e.target.value = '';
-      });
+      document.getElementById('exportJsonBtn')?.addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(window.state, null, 2)], { type: 'application/json' })); a.download = 'clima_pro_backup.json'; a.click(); });
+      document.getElementById('importJsonInput')?.addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { window.state = Object.assign(createDefaultState(), JSON.parse(String(r.result || '{}'))); saveState(); refreshAllUI(); showToast('Backup importato'); } catch { showToast('JSON non valido'); } }; r.readAsText(f); });
+      document.getElementById('accountSelect')?.addEventListener('change', e => { selectedAccountId = e.target.value; renderAccountSection(); });
+      document.getElementById('saveAccountBtn')?.addEventListener('click', () => { const u = window.state.users.find(x => x.id === selectedAccountId); if (!u) return; u.name = document.getElementById('accName').value.trim() || u.name; u.role = document.getElementById('accRole').value.trim() || u.role; u.phone = document.getElementById('accPhone').value.trim(); u.email = document.getElementById('accEmail').value.trim(); u.code = document.getElementById('accCode').value.trim(); u.fgas = document.getElementById('accFgas').value.trim(); saveState(); renderAccountSection(); renderUsers(); showToast('Salvato'); });
       document.getElementById('printBadgeBtn')?.addEventListener('click', () => window.print());
+      document.getElementById('openScannerBtn')?.addEventListener('click', () => document.getElementById('scannerModal').classList.remove('hidden'));
+      document.getElementById('closeScannerBtn')?.addEventListener('click', () => document.getElementById('scannerModal').classList.add('hidden'));
+      document.getElementById('manualScanTriggerBtn')?.addEventListener('click', () => { const c = document.getElementById('manualScanCodeInput').value.trim().toUpperCase(); if (!c) return; pendingScanCode = c; pendingScanOp = 'add'; document.getElementById('whActionCodeLabel').textContent = c; document.getElementById('scannerModal').classList.add('hidden'); document.getElementById('whActionModal').classList.remove('hidden'); });
+      document.getElementById('whOpAddBtn')?.addEventListener('click', () => pendingScanOp = 'add');
+      document.getElementById('whOpSubBtn')?.addEventListener('click', () => pendingScanOp = 'sub');
+      document.getElementById('whActionCancelBtn')?.addEventListener('click', () => document.getElementById('whActionModal').classList.add('hidden'));
+      document.getElementById('whActionConfirmBtn')?.addEventListener('click', () => { const q = Math.max(1, Number(document.getElementById('whActionQtyInput').value || 1)); let it = window.state.warehouse.find(x => x.code === pendingScanCode); if (!it) { it = { id: 'w' + Date.now(), code: pendingScanCode, name: pendingScanCode, qty: pendingScanOp === 'add' ? q : 0 }; window.state.warehouse.unshift(it); } else { it.qty = pendingScanOp === 'add' ? it.qty + q : Math.max(0, it.qty - q); } saveState(); renderWarehouse(); renderHome(); document.getElementById('whActionModal').classList.add('hidden'); });
+      // Modali Titolare
+      const lm = document.getElementById('ownerLogoModal');
+      document.getElementById('appLogoBtn')?.addEventListener('click', () => { document.getElementById('ownerLogoPinHint').textContent = window.state.appBranding.ownerPin ? 'Inserisci PIN titolare.' : 'Imposta un PIN di almeno 4 cifre.'; document.getElementById('ownerLogoLockedView').classList.remove('hidden'); document.getElementById('ownerLogoUnlockedView').classList.add('hidden'); lm.classList.remove('hidden'); });
+      document.getElementById('closeOwnerLogoModalBtn')?.addEventListener('click', () => lm.classList.add('hidden'));
+      document.getElementById('unlockOwnerLogoBtn')?.addEventListener('click', () => { const p = document.getElementById('ownerLogoPinInput').value.trim(); if (!window.state.appBranding.ownerPin) { if (p.length < 4) return; window.state.appBranding.ownerPin = p; saveState(); } else if (p !== window.state.appBranding.ownerPin) return; document.getElementById('ownerLogoLockedView').classList.add('hidden'); document.getElementById('ownerLogoUnlockedView').classList.remove('hidden'); });
+      document.getElementById('saveOwnerLogoBtn')?.addEventListener('click', () => { window.state.appBranding.logoText = document.getElementById('ownerLogoTextInput').value.trim() || 'CP'; saveState(); renderAppBranding(); setupPwaManifestAndIcons(); lm.classList.add('hidden'); });
+      const bm = document.getElementById('ownerBadgeDesignModal');
+      document.getElementById('openBadgeDesignOwnerBtn')?.addEventListener('click', () => { document.getElementById('ownerBadgePinHint').textContent = window.state.appBranding.ownerPin ? 'Inserisci PIN titolare.' : 'Imposta un PIN di almeno 4 cifre.'; document.getElementById('ownerBadgeLockedView').classList.remove('hidden'); document.getElementById('ownerBadgeUnlockedView').classList.add('hidden'); bm.classList.remove('hidden'); });
+      document.getElementById('closeOwnerBadgeModalBtn')?.addEventListener('click', () => bm.classList.add('hidden'));
+      document.getElementById('unlockOwnerBadgeBtn')?.addEventListener('click', () => { const p = document.getElementById('ownerBadgePinInput').value.trim(); if (!window.state.appBranding.ownerPin) { if (p.length < 4) return; window.state.appBranding.ownerPin = p; saveState(); } else if (p !== window.state.appBranding.ownerPin) return; document.getElementById('ownerBadgeLockedView').classList.add('hidden'); document.getElementById('ownerBadgeUnlockedView').classList.remove('hidden'); });
+      document.getElementById('saveGlobalBadgeDesignBtn')?.addEventListener('click', () => { window.state.appBranding.badgeColor = document.getElementById('globalBadgeColorInput').value; saveState(); renderAccountSection(); bm.classList.add('hidden'); });
+    }
 
-      // Modale Icona App (Solo Titolare)
-      const logoModal = document.getElementById('ownerLogoModal');
-      document.getElementById('appLogoBtn')?.addEventListener('click', () => {
-        const hasPin = Boolean(state.appBranding.ownerPin);
-        document.getElementById('ownerLogoPinHint').textContent = hasPin
-          ? 'Inserisci il PIN del titolare per cambiare l’icona dell’app.'
-          : 'Primo accesso titolare: scegli e imposta ora un PIN di almeno 4 cifre.';
-        document.getElementById('ownerLogoPinInput').value = '';
-        document.getElementById('ownerLogoPinError').classList.add('hidden');
-        document.getElementById('ownerLogoLockedView').classList.remove('hidden');
-        document.getElementById('ownerLogoUnlockedView').classList.add('hidden');
-        logoModal.classList.remove('hidden');
-      });
-      document.getElementById('closeOwnerLogoModalBtn')?.addEventListener('click', () => logoModal.classList.add('hidden'));
-      document.getElementById('unlockOwnerLogoBtn')?.addEventListener('click', () => {
-        const pin = document.getElementById('ownerLogoPinInput').value.trim();
-        const err = document.getElementById('ownerLogoPinError');
-        if (!state.appBranding.ownerPin) {
-          if (pin.length < 4) { err.textContent = 'Minimo 4 cifre.'; err.classList.remove('hidden'); return; }
-          state.appBranding.ownerPin = pin; saveState();
-        } else if (pin !== state.appBranding.ownerPin) {
-          err.textContent = 'PIN errato.'; err.classList.remove('hidden'); return;
-        }
-        err.classList.add('hidden');
-        document.getElementById('ownerLogoTextInput').value = state.appBranding.logoText || 'CP';
-        document.getElementById('ownerLogoLockedView').classList.add('hidden');
-        document.getElementById('ownerLogoUnlockedView').classList.remove('hidden');
-      });
-      document.getElementById('ownerLogoFileInput')?.addEventListener('change', (e) => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const r = new FileReader();
-        r.onload = () => { state.appBranding.logoDataUrl = String(r.result || ''); renderAppBranding(); };
-        r.readAsDataURL(f);
-      });
-      document.getElementById('saveOwnerLogoBtn')?.addEventListener('click', () => {
-        state.appBranding.logoText = document.getElementById('ownerLogoTextInput').value.trim() || 'CP';
-        saveState(); renderAppBranding(); logoModal.classList.add('hidden'); showToast('Icona aggiornata');
-      });
+    function initQuoteSignatureCanvas() {
+      const c = document.getElementById('quoteSignatureCanvas'); if (!c) return;
+      const ctx = c.getContext('2d');
+      let drawing = false;
+      const sync = () => { const r = c.parentElement.getBoundingClientRect(); if (r.width && r.height) { c.width = r.width; c.height = r.height; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; } };
+      sync(); window.addEventListener('resize', sync);
+      const pos = e => { const r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+      const down = e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const up = () => { if (!drawing) return; drawing = false; quoteSignatureDataUrl = c.toDataURL(); renderQuotesTotals(); };
+      c.addEventListener('mousedown', down); c.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+      c.addEventListener('touchstart', down, { passive: true }); c.addEventListener('touchmove', move, { passive: true }); window.addEventListener('touchend', up);
+      document.getElementById('clearQuoteSigBtn')?.addEventListener('click', () => { ctx.clearRect(0, 0, c.width, c.height); quoteSignatureDataUrl = ''; renderQuotesTotals(); });
+    }
 
-      // Modale Design Cartellino Unico (Solo Titolare)
-      const badgeModal = document.getElementById('ownerBadgeDesignModal');
-      document.getElementById('openBadgeDesignOwnerBtn')?.addEventListener('click', () => {
-        const hasPin = Boolean(state.appBranding.ownerPin);
-        document.getElementById('ownerBadgePinHint').textContent = hasPin
-          ? 'Inserisci il PIN del titolare per modificare il design unico del tesserino.'
-          : 'Primo accesso titolare: imposta ora un PIN (almeno 4 cifre).';
-        document.getElementById('ownerBadgePinInput').value = '';
-        document.getElementById('ownerBadgePinError').classList.add('hidden');
-        document.getElementById('ownerBadgeLockedView').classList.remove('hidden');
-        document.getElementById('ownerBadgeUnlockedView').classList.add('hidden');
-        document.getElementById('globalBadgeColorInput').value = state.appBranding.badgeColor || '#004b8d';
-        badgeModal.classList.remove('hidden');
-      });
-      document.getElementById('closeOwnerBadgeModalBtn')?.addEventListener('click', () => badgeModal.classList.add('hidden'));
-      document.getElementById('unlockOwnerBadgeBtn')?.addEventListener('click', () => {
-        const pin = document.getElementById('ownerBadgePinInput').value.trim();
-        const err = document.getElementById('ownerBadgePinError');
-        if (!state.appBranding.ownerPin) {
-          if (pin.length < 4) { err.textContent = 'Minimo 4 cifre.'; err.classList.remove('hidden'); return; }
-          state.appBranding.ownerPin = pin; saveState();
-        } else if (pin !== state.appBranding.ownerPin) {
-          err.textContent = 'PIN errato.'; err.classList.remove('hidden'); return;
-        }
-        err.classList.add('hidden');
-        document.getElementById('ownerBadgeLockedView').classList.add('hidden');
-        document.getElementById('ownerBadgeUnlockedView').classList.remove('hidden');
-      });
-      document.getElementById('globalBadgeDesignFileInput')?.addEventListener('change', (e) => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          state.appBranding.badgeDesignDataUrl = String(r.result || '');
-          const u = state.users.find(x => x.id === selectedAccountId) || state.users[0];
-          if (u) updateTechBadgePreview(u);
-          showToast('Design caricato');
-        };
-        r.readAsDataURL(f);
-        e.target.value = '';
-      });
-      document.getElementById('removeGlobalBadgeDesignBtn')?.addEventListener('click', () => {
-        state.appBranding.badgeDesignDataUrl = '';
-        const u = state.users.find(x => x.id === selectedAccountId) || state.users[0];
-        if (u) updateTechBadgePreview(u);
-      });
-      document.getElementById('saveGlobalBadgeDesignBtn')?.addEventListener('click', () => {
-        state.appBranding.badgeColor = document.getElementById('globalBadgeColorInput').value || '#004b8d';
-        saveState();
-        const u = state.users.find(x => x.id === selectedAccountId) || state.users[0];
-        if (u) updateTechBadgePreview(u);
-        badgeModal.classList.add('hidden');
-        showToast('Design unico applicato a tutti i tesserini');
-      });
-
-      // Scelta Colori 3D & Tema App
-      const bindColor = (id, key, matKey) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.value = state.colors[key] || el.value;
-        el.addEventListener('input', () => {
-          state.colors[key] = el.value;
-          if (matKey && scene3dMats[matKey]) scene3dMats[matKey].color.set(el.value);
-          if (key === 'theme') applyAppThemeColor(el.value);
-        });
-      };
-      bindColor('color3dWall', 'wall', 'wall');
-      bindColor('color3dFloor', 'floor', 'floor');
-      bindColor('color3dSplit', 'split', 'split');
-      bindColor('color3dPipe', 'pipe', 'pipe');
-      bindColor('appThemeColorInput', 'theme', null);
-      document.getElementById('saveColorsBtn')?.addEventListener('click', () => {
-        saveState();
-        showToast('Colori 3D e tema salvati');
-      });
+    function initPlanCanvas() {
+      const c = document.getElementById('planCanvas'); if (!c) return;
+      const ctx = c.getContext('2d');
+      let tool = 'pen', drawing = false;
+      const sync = () => { const r = c.parentElement.getBoundingClientRect(); if (r.width && r.height) { c.width = r.width; c.height = r.height; } };
+      sync(); window.addEventListener('resize', sync);
+      document.querySelectorAll('.plan-tool-btn').forEach(b => b.addEventListener('click', () => { tool = b.dataset.tool; }));
+      const pos = e => { const r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+      const down = e => { const p = pos(e); if (['split', 'unit', 'pipe'].includes(tool)) { ctx.fillStyle = '#004b8d'; ctx.fillRect(p.x - 28, p.y - 12, 56, 24); ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter'; ctx.fillText(document.getElementById('planLabelInput').value || tool.toUpperCase(), p.x - 22, p.y + 4); return; } drawing = true; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.strokeStyle = document.getElementById('planColorInput').value; ctx.lineWidth = 3; };
+      const move = e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const up = () => { drawing = false; };
+      c.addEventListener('mousedown', down); c.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+      c.addEventListener('touchstart', down, { passive: true }); c.addEventListener('touchmove', move, { passive: true }); window.addEventListener('touchend', up);
+      document.getElementById('planClearBtn')?.addEventListener('click', () => ctx.clearRect(0, 0, c.width, c.height));
+      document.getElementById('planSaveCanvasBtn')?.addEventListener('click', () => { window.state.plans.unshift({ type: document.getElementById('planTypeSelect').value, src: c.toDataURL() }); saveState(); renderPlans(); showToast('Mappa salvata'); });
+      document.getElementById('planFileInput')?.addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { window.state.plans.unshift({ type: document.getElementById('planTypeSelect').value, src: String(r.result || '') }); saveState(); renderPlans(); }; r.readAsDataURL(f); });
     }
 
     window.onload = function () {
-      loadState();
-      applyAppThemeColor(state.colors.theme || '#004b8d');
-      renderAppBranding();
-      renderNotifications();
-      renderHome();
-      computeBtu();
-      renderQuotes();
-      renderQuoteBuilder();
-      renderCatalog();
-      renderPlans();
-      renderManuals();
-      renderTools();
-      renderAgenda();
-      renderReportPhotos();
-      renderUsers();
-      renderWarehouse();
-      renderAccountSection();
-      bindAll();
-      initPlanCanvas();
-      initQuoteSignatureCanvas();
+      try {
+        loadState();
+        setupPwaManifestAndIcons();
+        refreshAllUI();
+        bindAll();
+        initPlanCanvas();
+        initQuoteSignatureCanvas();
+      } catch (e) {
+        console.error(e);
+      }
     };
   </script>
 </body>
